@@ -70,7 +70,6 @@ const suggestion = useCookie<SiteLocale | null>(AUTO_COOKIE, {
 const preferred = shallowRef<SiteLocale | null>(null)
 const mode = shallowRef<Mode>('return')
 const visible = shallowRef(false)
-const bar = useTemplateRef<HTMLElement>('bar')
 
 const target = computed<SiteLocale>(() => preferred.value ?? (current.value === 'tr' ? 'en' : 'tr'))
 const main = computed(() => QUESTION[mode.value][target.value])
@@ -175,24 +174,12 @@ function dismiss() {
   choice.value = current.value
 }
 
-// The page moves down by the bar's height (see --chrome-h).
-function syncOffset() {
-  const height = visible.value && bar.value ? bar.value.offsetHeight : 0
-  document.documentElement.style.setProperty('--bar-h', `${height}px`)
-}
-
-let resizeObserver: ResizeObserver | null = null
-
 onMounted(() => {
   if (BOT.test(navigator.userAgent))
     return
 
   if (!evaluate())
     detect()
-
-  resizeObserver = new ResizeObserver(syncOffset)
-  if (bar.value)
-    resizeObserver.observe(bar.value)
 })
 
 // Re-check after every language switch.
@@ -200,26 +187,23 @@ watch(current, () => {
   if (import.meta.client && !BOT.test(navigator.userAgent))
     evaluate()
 })
-
-watch(visible, () => nextTick(syncOffset))
-
-onBeforeUnmount(() => {
-  resizeObserver?.disconnect()
-  document.documentElement.style.setProperty('--bar-h', '0px')
-})
 </script>
 
 <template>
+  <!-- Slides up over the bottom edge of the page instead of pushing it down:
+       nothing on the page moves when it opens or closes. -->
   <div
-    ref="bar"
     role="region"
     :aria-label="main"
     :lang="target"
     :aria-hidden="!visible"
     :inert="!visible"
-    class="language-bar absolute inset-x-0 top-0 z-10 bg-graphite text-paper"
+    class="language-bar fixed inset-x-0 bottom-0 z-[60] bg-graphite pb-[env(safe-area-inset-bottom)] text-paper shadow-[0_-10px_30px_-12px_rgb(0_0_0/0.7)]"
     :class="visible ? 'is-visible' : ''"
   >
+    <!-- The footer's coloured hairline along the top edge. -->
+    <div class="hairline h-px w-full" aria-hidden="true" />
+
     <div class="site-container flex flex-col items-center gap-1 py-2 text-center sm:flex-row sm:justify-center sm:gap-10 sm:py-1.5">
       <p class="text-[0.9375rem] leading-snug font-semibold text-paper text-balance">
         {{ main }}
@@ -244,15 +228,12 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
-
-    <!-- The footer's coloured hairline separates the bar from the header. -->
-    <div class="hairline h-px w-full" aria-hidden="true" />
   </div>
 </template>
 
 <style scoped>
 .language-bar {
-  transform: translate3d(0, -100%, 0);
+  transform: translate3d(0, 100%, 0);
   visibility: hidden;
   transition:
     transform 420ms var(--ease-out-expo),

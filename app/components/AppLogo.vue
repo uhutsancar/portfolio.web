@@ -19,8 +19,10 @@ const gradientId = `logo-spectrum-${useId()}`
     :to="localePath('/')"
     class="logo group/logo relative inline-flex items-center gap-2 text-paper"
     :class="size === 'sm' ? 'logo--sm' : ''"
-    :aria-label="t('nav.logo')"
   >
+    <!-- The name comes from this text rather than aria-label, so it never
+         differs from what is on screen (the wordmark itself is hidden). -->
+    <span class="sr-only">{{ t('nav.logo') }}</span>
     <span class="logo-mark relative block">
       <SignatureMark class="block h-full w-auto" />
       <!-- A spectrum copy wipes across the mark on hover. -->
@@ -41,6 +43,7 @@ const gradientId = `logo-spectrum-${useId()}`
 
     <span
       v-if="!markOnly"
+      aria-hidden="true"
       class="logo-word font-extralight leading-none tracking-[-0.03em] text-paper/90"
     >uhut<span class="text-paper/50">sancar</span></span>
   </NuxtLink>

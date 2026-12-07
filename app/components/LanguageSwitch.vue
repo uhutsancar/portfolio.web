@@ -24,11 +24,11 @@ function onClick(event: MouseEvent) {
     :href="pathFor(other)"
     :hreflang="other"
     :lang="other"
-    :aria-label="t('lang.switchAria')"
     class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[0.9375rem] text-paper/70 transition-colors duration-200 hover:text-paper"
     @click="onClick"
   >
     <UIcon name="i-lucide-globe" class="size-4" />
-    <span>{{ display === 'code' ? other.toUpperCase() : t('lang.switchTo') }}</span>
+    <span aria-hidden="true">{{ display === 'code' ? other.toUpperCase() : t('lang.switchTo') }}</span>
+    <span class="sr-only">{{ t('lang.switchAria') }}</span>
   </a>
 </template>

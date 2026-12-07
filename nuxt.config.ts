@@ -51,6 +51,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // All CSS goes into the HTML instead of separate files: nothing blocks the
+  // first paint and the @font-face rules are seen at once, so the fonts no
+  // longer wait for a stylesheet to arrive first.
+  features: {
+    inlineStyles: true,
+  },
+
   app: {
     pageTransition: {
       name: 'page',
@@ -83,6 +90,11 @@ export default defineNuxtConfig({
   ui: {
     colorMode: false,
     fonts: true,
+    // Only UApp and UIcon are used: generate theme CSS for those alone
+    // instead of every Nuxt UI component (the stylesheet was ~260 KB).
+    experimental: {
+      componentDetection: true,
+    },
   },
 
   icon: {

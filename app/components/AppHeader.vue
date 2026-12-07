@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
     <div
       id="mobile-menu"
       ref="panel"
-      class="mobile-menu fixed inset-x-0 bottom-0 top-[calc(var(--header-h)+var(--bar-h))] bg-ink md:hidden"
+      class="mobile-menu fixed inset-x-0 bottom-0 top-(--header-h) bg-ink md:hidden"
       :class="open ? 'is-open' : ''"
       :inert="!open"
       :aria-hidden="!open"
@@ -142,7 +142,6 @@ onBeforeUnmount(() => {
   background: rgb(0 0 0 / 0.81);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  transform: translate3d(0, var(--bar-h, 0px), 0);
   transition: transform 420ms var(--ease-out-expo);
 }
 

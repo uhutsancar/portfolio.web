@@ -42,7 +42,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <section ref="root" class="story relative" aria-labelledby="discover-title">
-    <div class="story-stage sticky top-(--chrome-h) grid h-[calc(100svh-var(--chrome-h))] place-items-center overflow-clip px-5">
+    <div class="story-stage sticky top-(--chrome-h) grid h-[calc(100svh-var(--chrome-h))] grid-cols-[minmax(0,1fr)] place-items-center overflow-clip px-5">
       <div class="story-intro text-center">
         <p class="text-[clamp(1.25rem,1.55vw,1.875rem)] leading-none font-light text-paper/90">
           {{ eyebrow }}
@@ -56,9 +56,9 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
 
       <div class="story-develop relative">
-        <p class="develop-mark grid grid-cols-[1fr_auto_1fr] items-center" :aria-label="word">
+        <p class="develop-mark grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center" :aria-label="word">
           <span class="flex justify-end" aria-hidden="true">
-            <svg class="chev chev-l" viewBox="0 0 52 115" fill="none" stroke="currentColor" stroke-width="4.5">
+            <svg class="chev chev-l shrink-0" viewBox="0 0 52 115" fill="none" stroke="currentColor" stroke-width="4.5">
               <polyline points="49,2 4,57.5 49,113" />
             </svg>
           </span>
@@ -66,8 +66,8 @@ onBeforeUnmount(() => observer?.disconnect())
           <span class="story-line" aria-hidden="true" />
 
           <span class="flex items-center" aria-hidden="true">
-            <span ref="wordEl" class="develop-word pr-[0.3em] font-extrabold tracking-[-0.015em]">{{ word }}</span>
-            <svg class="chev chev-r" viewBox="0 0 52 115" fill="none" stroke="currentColor" stroke-width="4.5">
+            <span ref="wordEl" class="develop-word shrink-0 pr-[0.3em] font-extrabold whitespace-nowrap tracking-[-0.015em]">{{ word }}</span>
+            <svg class="chev chev-r shrink-0" viewBox="0 0 52 115" fill="none" stroke="currentColor" stroke-width="4.5">
               <polyline points="3,2 48,57.5 3,113" />
             </svg>
           </span>
@@ -146,11 +146,13 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 /* ‹/ Develop› --------------------------------------------------------- */
-/* Equal side columns keep the slash on the stage's centre line. */
+/* Equal side columns keep the slash on the stage's centre line; the word may
+   run past its column, the shift below then centres the whole group.
+   The extra 0.125em balances the bracket and the air on each side. */
 .develop-mark {
-  width: min(100vw, 64rem);
+  width: min(100%, 64rem);
   font-size: clamp(2.25rem, 3.9vw, 4.5rem);
-  transform: translate3d(calc(var(--c) * var(--shift) * -1), calc(var(--d) * -7vh), 0);
+  transform: translate3d(calc(var(--c) * (var(--shift) + 0.125em) * -1), calc(var(--d) * -7vh), 0);
 }
 
 .chev {
@@ -210,7 +212,7 @@ onBeforeUnmount(() => observer?.disconnect())
   }
 
   .develop-mark {
-    transform: translate3d(calc(var(--shift) * -1), 0, 0);
+    transform: translate3d(calc((var(--shift) + 0.125em) * -1), 0, 0);
   }
 
   .story-start {

@@ -17,9 +17,6 @@ const { t } = useI18n()
 
     <AppHeader />
 
-    <!-- While the language bar is open the page starts under it as well as
-         under the header, so nothing is covered; when it closes the page
-         moves back up and no gap is left. -->
     <main
       id="main"
       class="flex-1 pt-(--chrome-h)"
@@ -27,6 +24,6 @@ const { t } = useI18n()
       <slot />
     </main>
 
-    <AppFooter />
+    <AppFooter class="defer-render" />
   </div>
 </template>

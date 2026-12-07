@@ -44,10 +44,8 @@
 
 :root {
   --header-h: 2.75rem;
-  --bar-h: 0px;
-  /* Everything fixed at the top: the header, plus the language bar while it
-     is open. Content and sticky stages start under it, in both states. */
-  --chrome-h: calc(var(--header-h) + var(--bar-h));
+  /* Everything fixed at the top; content and sticky stages start under it. */
+  --chrome-h: var(--header-h);
   --ui-radius: 0.375rem;
 
   color-scheme: dark;
@@ -172,6 +170,14 @@ body {
 
 .text-link:hover {
   text-decoration-color: currentColor;
+}
+
+/* Sections that start below the first screen: the browser skips their
+   style, layout and paint until they come near the viewport, which keeps
+   the first load light on phones. The size is remembered once rendered. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56rem;
 }
 
 /* Page transition: the reference cuts almost instantly; a short fade keeps

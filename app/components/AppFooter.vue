@@ -128,7 +128,7 @@ useHead({
         </div>
       </div>
 
-      <div class="flex flex-col gap-3 border-t border-paper/10 pt-4 text-[0.8125rem] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-3 border-t border-paper/10 pt-4 text-[0.8125rem] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
         <p class="tabular">
           © {{ year }} {{ t('footer.rights') }}
         </p>

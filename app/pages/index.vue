@@ -44,15 +44,16 @@ useHead({
       :cta="page.hero.cta"
     />
 
-    <HomeFeatureIcons :items="page.features.items" :cta="page.features.cta" />
+    <HomeFeatureIcons class="defer-render" :items="page.features.items" :cta="page.features.cta" />
 
     <HomeWorkBento
+      class="defer-render"
       :title="page.work.title"
       :description="page.work.description"
       :projects="featured"
     />
 
-    <HomeFaqAccordion :title="page.faq.title" :items="page.faq.items" />
+    <HomeFaqAccordion class="defer-render" :title="page.faq.title" :items="page.faq.items" />
 
     <HomeIdeaBand
       :title="page.idea.title"
@@ -60,8 +61,8 @@ useHead({
       :cta="page.idea.cta"
     />
 
-    <HomePrinciplesBlock :items="page.principles" />
+    <HomePrinciplesBlock class="defer-render" :items="page.principles" />
 
-    <QuickContact :tagline="page.contact.tagline" />
+    <QuickContact class="defer-render" :tagline="page.contact.tagline" />
   </div>
 </template>
