@@ -1,0 +1,30 @@
+slug: e-commerce
+order: 23
+featured: false
+name: E-Commerce
+year: '2025'
+repo: https://github.com/uhutsancar/e-commerce.web
+icon: i-lucide-store
+visual: 'screen:shop'
+visualAlt:
+  tr: "Angular 19 SSR, guard ve interceptor'larla kurulan; ürün verisi DummyJSON'dan gelen bir mağaza."
+  en: 'A store on Angular 19 with SSR, guards and interceptors, with product data from DummyJSON.'
+category:
+  tr: Angular SSR mağaza
+  en: Angular SSR store
+summary:
+  tr: "Angular 19 SSR, guard ve interceptor'larla kurulan; ürün verisi DummyJSON'dan gelen bir mağaza."
+  en: 'A store on Angular 19 with SSR, guards and interceptors, with product data from DummyJSON.'
+intro:
+  tr: "Angular 19 SSR, guard ve interceptor'larla kurulan; ürün verisi DummyJSON'dan gelen bir mağaza."
+  en: 'A store on Angular 19 with SSR, guards and interceptors, with product data from DummyJSON.'
+stack:
+  - angular
+  - rxjs
+  - typescript
+  - tailwind
+  - express
+sections: []
+highlights:
+  tr: []
+  en: []

@@ -1,0 +1,101 @@
+seo:
+  title: Uhut Sancar | Full Stack Developer
+  description: >-
+    Full stack developer based in Bursa, Türkiye. I build real-time, scalable
+    web products with .NET, Node.js, React, Vue and Angular.
+
+hero:
+  statement: Fast, Scalable and Real-Time Software, Built End to End
+  intro: >-
+    Every product needs something different. I start by understanding the
+    problem, then build the solution that fits it, from the interface down to
+    the infrastructure.
+  cta:
+    label: Discover
+    to: /discover
+
+features:
+  items:
+    - icon: i-lucide-monitor-smartphone
+      label: Interfaces that customers and teams find easy to use
+    - icon: i-lucide-gauge
+      label: Backend services that stay fast and secure under load
+    - icon: i-lucide-radio-tower
+      label: Real-time systems that move data the moment it changes
+    - icon: i-lucide-boxes
+      label: Microservice and modular architectures that hold up as they grow
+  cta:
+    label: Projects
+    to: /projects
+
+work:
+  title: Selected work
+  description: >-
+    From a live market terminal to a microservice store: products I built end
+    to end, from the interface to the database.
+  cta:
+    label: All projects
+    to: /projects
+
+faq:
+  title: Frequently Asked Questions
+  items:
+    - question: Why work with me?
+      answer: >-
+        I think about a feature as a whole: its API, its data model, its queue
+        and how it is monitored, not only its screen. In my own projects I have
+        solved problems like streaming live prices from Kafka to SignalR,
+        reliable messaging with an outbox, and a 25 KB chat widget, end to
+        end. I bring that habit to the team.
+    - question: Which technologies do you work with?
+      answer: >-
+        On the backend, C#, ASP.NET Core, EF Core, Node.js and Express. On the
+        frontend, React, Vue, Nuxt and Angular; on mobile, React Native and
+        Expo. For data, PostgreSQL, SQL Server, Redis and MongoDB; for
+        messaging, Kafka and RabbitMQ. For infrastructure, Docker, Kubernetes,
+        GitHub Actions, AWS S3 and Azure Service Bus.
+    - question: Where have you worked before?
+      answer: >-
+        At Diam&Tech I spent two years as a part-time Front-End Developer,
+        building client applications with Angular and React and taking part
+        in code reviews with teams in other time zones. At trex I was a
+        full-time intern, building landing pages and dashboards with Nuxt,
+        Vue, TypeScript and Pinia.
+    - question: How do you look after code quality and performance?
+      answer: >-
+        I measure before I optimise. I set size budgets for widgets, load
+        tests (k6) and monitoring (OpenTelemetry, Prometheus) for backends. In
+        the code I care about clear responsibilities, accurate types, and
+        tests that run against real infrastructure (Testcontainers,
+        Playwright).
+    - question: Are you open to a new role?
+      answer: >-
+        Yes. For full stack or frontend-leaning roles I can work on site in
+        Bursa, hybrid or remotely. My English is at B2 level. For the fastest
+        reply, use the contact form or write to sancaruhut@gmail.com.
+
+idea:
+  title: Do You Have an Idea?
+  description: Let's turn it into a product that works.
+  cta:
+    label: Get in touch
+    to: /contact
+
+principles:
+  - title: Approach
+    text: >-
+      I design a product for how it behaves under load, how it fails and what
+      it costs to maintain, not only for how it looks.
+    link:
+      label: More about me
+      to: /about
+  - title: Goal
+    text: >-
+      To work on teams that own a product from the interface to the database
+      and serve it to a large number of people.
+    link:
+      label: Browse my projects
+      to: /projects
+
+contact:
+  tagline: Let's find the solution that fits you best!

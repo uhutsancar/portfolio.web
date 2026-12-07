@@ -1,0 +1,417 @@
+seo:
+  title: Projects
+  description: >-
+    A live market terminal, microservice e-commerce, an embeddable live chat
+    product and a social network for training: projects Uhut Sancar built end
+    to end, with their architecture and technology.
+
+notice: The source code of every project on these pages is open on GitHub. Ask about any detail you're curious about!
+
+headline:
+  emphasis: For those who want more,
+  rest: I build even more!
+
+intro: >-
+  I don't only write the interface; in the same project I build the data
+  model, the services, the queues, the tests and the deployment. Each of the
+  four featured products runs locally with Docker and ships with its own test
+  suite.
+
+process:
+  title: How I build a product
+  steps:
+    - title: Understanding the problem
+      text: >-
+        The first step is understanding the user and the workflow: who is on
+        which screen expecting what, and where the data comes from and goes.
+        Next to the happy path I write down loading, empty data, permission
+        and connection errors from the start.
+    - title: Research and analysis
+      text: >-
+        I look at how similar products solve it and choose technology by need,
+        not habit. Kafka and SignalR for a live price feed, a dependency-free
+        script for an embedded chat bubble.
+    - title: Planning
+      text: >-
+        I draw the service boundaries, the data model and the event flow.
+        Contracts first, screens second: when web, mobile and backend share
+        types, mistakes are caught at compile time.
+    - title: Building
+      text: >-
+        I move in small, reversible steps. Idempotent requests, transactional
+        outboxes and type-safe queries keep complexity under control as the
+        system grows.
+    - title: Testing
+      text: >-
+        Unit, integration, end-to-end and load tests with xUnit, Vitest,
+        Playwright and k6. Hard cases such as concurrent stock contention or a
+        broker outage are part of the suite too.
+    - title: Shipping
+      text: >-
+        Docker Compose locally, Helm on Kubernetes. Quality gates on GitHub
+        Actions check every change before it ships.
+    - title: Observing and supporting
+      text: >-
+        Metrics, traces and health checks keep showing what the system does
+        after release. Once a product is live I keep measuring and improving.
+
+band:
+  title: Bring Your Ideas to Life
+  text: >-
+    If you're looking for a developer who works to your needs and thinks about
+    the product end to end, I'm ready to bring my knowledge and experience to
+    your team!
+  note: >-
+    Your business may not be technology, but you may still need technology.
+    Write about a new product or an existing system.
+
+capabilities:
+  title: What can I do?
+  items:
+    - title: I make your product fast and findable
+      text: >-
+        Server-rendered web apps that search engines can read and that open
+        quickly on mobile too.
+    - title: I build real-time flows
+      text: >-
+        I work with SignalR, Socket.IO, Kafka and Redis so prices, messages
+        and notifications arrive without delay.
+    - title: I design security in from the start
+      text: >-
+        Rotating refresh tokens, role and permission based authorization,
+        signed visitor tokens and masked personal data.
+    - title: I reduce repetitive work
+      text: >-
+        Workers that run outside the API, locked scheduled tasks and automated
+        checks take manual work off the team.
+    - title: I keep user experience at the top
+      text: >-
+        Interfaces that hold up on every screen size, work with a keyboard and
+        show loading and error states properly.
+    - title: I measure and improve
+      text: >-
+        I watch systems with OpenTelemetry, Prometheus and Grafana and find
+        bottlenecks before release with k6 load tests.
+    - title: I build systems that scale
+      text: >-
+        Containers, message queues and service boundaries; as the system grows
+        its parts grow without breaking each other.
+
+topics:
+  title: Some of the topics I consider in my work
+  items:
+    - title: Hybrid Apps
+      text: Web, mobile and backend sharing one contract.
+      image: /images/photos/laptop-phone.jpg
+      alt: Someone working at a laptop with a smartphone in hand.
+    - title: Real-Time
+      text: Prices and messages updated continuously with low latency.
+      image: /images/photos/realtime.webp
+      alt: A silver mechanical stopwatch on a black background.
+    - title: Cloud Infrastructure
+      text: Services that run the same everywhere with Docker and scale on Kubernetes.
+      image: /images/photos/data-center.jpg
+      alt: A data centre with rows of servers on shelves lit in blue.
+    - title: Artificial Intelligence
+      text: Assistants that mask personal data and hand over to a person when needed.
+      image: /images/photos/ai.webp
+      alt: A processor on a circuit board with AI lit in blue on top.
+    - title: Analysis and Charts
+      text: Defining data correctly and making it understandable.
+
+list:
+  title: All projects
+  archiveTitle: Archive
+  intro: >-
+    The projects I have built, from live data screens and microservices to
+    mobile apps and small experiments. The code for each is open on GitHub.
+  archiveText: Smaller projects I wrote while learning and experimenting. All of their code is on GitHub.
+
+contact:
+  tagline: Let's talk about the next product together!
+
+solutions:
+  seo:
+    title: Solutions
+    description: >-
+      Web, mobile, backend, system design and DevOps: the end-to-end software solutions Uhut Sancar offers and the projects
+      built with them.
+  notice: Every solution lists the projects that use it; their code is open on GitHub!
+  title: Solutions from screen to server, in one pair of hands
+  intro: >-
+    I think about the whole product, not a single layer of it. Each heading
+    below rests on work I have built and tested in a real project.
+  related: Projects built with it
+  items:
+    - id: web
+      title: Web Development
+      summary: >-
+        Server-rendered web apps that open fast and that search engines can
+        read, from admin dashboards to live data screens.
+      text: >-
+        To me a web app is more than its screens. Where the data comes from,
+        how long the first view takes to appear, what a search engine reads
+        and where someone navigating by keyboard gets stuck are all part of
+        the job. I spent two years on client projects in Angular and React at
+        Diam&Tech and built landing pages and dashboards in Nuxt and Vue at
+        trex; in my own projects I have built interfaces at every scale, from
+        a live trading terminal to a microservice store.
+      sections:
+        - title: Planning Ahead
+          text: >-
+            I start not by writing code but by working out which data feeds
+            each page and which pages need to render on the server. Pages that
+            should be found in search render with SSR; panels behind a sign-in
+            run in the browser. State management (Pinia, Redux Toolkit or
+            Zustand) and the API contract are settled on day one.
+        - title: Prototype
+          text: >-
+            The first version is a clickable skeleton running on real data. In
+            the Dashboard project the summary cards, charts and customer table
+            came up quickly with Nuxt UI's dashboard components, so the layout
+            was discussed on the screen instead of on assumptions.
+        - title: A Strong Foundation
+          text: >-
+            Components are reusable and typed with TypeScript. In Seanscope,
+            price updates never touch React state: they go straight into the
+            chart series and are batched in the browser with
+            requestAnimationFrame, so a price change does not re-render the
+            whole screen.
+        - title: Meeting the End User
+          text: >-
+            I think through every screen on a phone, a tablet and a wide
+            monitor separately. Semantic HTML, keyboard navigation, sufficient
+            contrast and a meaningful heading order are part of the design.
+            Velora's store is served in Turkish and English with i18next, its
+            admin panel with MUI and ECharts.
+        - title: Quality Control
+          text: >-
+            I test component logic with Vitest and user flows with Playwright
+            in a real browser. Supbort.io's panel passes 41 Playwright tests
+            across Chrome, WebKit and Firefox; its first load is 148.2 KB
+            gzipped.
+        - title: Uninterrupted Service
+          text: >-
+            Heavy parts do not slow the page down: the ECharts charts in
+            Dashboard load only in the browser, so the SSR output stays light.
+            When the connection drops, Seanscope's chart fills in the missing
+            candles itself; nobody has to reload the page.
+      projects: [seanscope, velora, dashboard, skillence]
+      stack: [nuxt, vue, react, angular, typescript, tailwind, pinia, redux, playwright]
+    - id: mobile
+      title: Mobile Apps
+      summary: >-
+        One codebase for iOS and Android with React Native and Expo, sharing
+        its types with the web app and the backend.
+      text: >-
+        I treat a mobile app as a product with habits of its own, not a
+        shrunken website: sheets that follow the finger, location
+        permissions, secure storage, weak connections. With React Native and
+        Expo I ship iOS and Android from one codebase while sharing the same
+        TypeScript contracts with the web app and the backend. MotionMeet and
+        Ride were written this way.
+      sections:
+        - title: Planning Ahead
+          text: >-
+            Which data is stored securely on the device, which permission is
+            asked for when and what each screen asks the server are planned
+            up front. In MotionMeet, web, mobile and backend live in one
+            Turborepo; route constants and API types come from one place, so
+            when a field changes all three sides know at once.
+        - title: Prototype
+          text: >-
+            With Expo the first version opens on a real device right away. In
+            Ride, drivers, rides and the payment intent were first written as
+            Expo Router API routes inside the app, so the whole flow could be
+            tried without setting up a separate server.
+        - title: A Strong Foundation
+          text: >-
+            Sign-in (Clerk), payments (Stripe) and maps (Google Maps) are
+            wired in through their own SDKs with server-side checks. With
+            Stripe the payment intent is created on the server, and the card
+            details are taken on Stripe's own sheet without ever touching the
+            app.
+        - title: Meeting the End User
+          text: >-
+            The feel of touch lives in the details. Ride's bottom sheet
+            follows the finger one to one with @gorhom/bottom-sheet and
+            Reanimated, and addresses are picked with Google Places
+            autocomplete. MotionMeet works in Turkish and English, in light
+            and dark themes.
+        - title: Quality Control
+          text: >-
+            Shared types catch contract breaks between web and mobile at build
+            time. In the MotionMeet monorepo, quality gates on GitHub Actions
+            check every change before release, and k6 scenarios put the
+            backend under load.
+        - title: Uninterrupted Service
+          text: >-
+            Media is the heaviest load on mobile. In MotionMeet, clients upload
+            files straight to AWS S3 with presigned URLs, and the API only
+            verifies the owner, size and signature of each file. Messages
+            arrive at once over session-bound sockets, and caches are
+            invalidated the moment access narrows.
+      projects: [motionmeet, uber-clone]
+      stack: [reactnative, expo, typescript, nativewind, zustand, clerk, stripe, googlemaps, turborepo]
+    - id: backend
+      title: Backend and APIs
+      summary: >-
+        REST APIs on ASP.NET Core and Node.js, instant messaging over SignalR
+        and Socket.IO, role and permission based authorisation, and background
+        work that runs outside the API.
+      text: >-
+        My first question on the backend is always the same: what happens if
+        this request arrives twice? Networks drop, users press a button twice,
+        a service answers late; a good API gives the same correct result in
+        every one of those cases. In the APIs I write with ASP.NET Core and
+        Node.js, authentication, authorisation, instant messaging and
+        background work are all built around that question.
+      sections:
+        - title: Planning Ahead
+          text: >-
+            Data model and boundaries first: which table is the single source
+            of truth for what, and which endpoint is open to whom. In Velora
+            the Identity service manages users, roles and fine-grained
+            permissions, and refresh tokens rotate on every use. The schema is
+            versioned with migrations, never changed by hand.
+        - title: Prototype
+          text: >-
+            The API appears early, with endpoints documented in Swagger, so
+            the interface can start working against a real contract right
+            away. In ChatApp a message was first saved over REST and then sent
+            to the recipient's connection over SignalR: a simple but correct
+            first version.
+        - title: A Strong Foundation
+          text: >-
+            I use idempotency keys against repeated requests and transactions
+            against concurrent writes. In Supbort.io every message carries a
+            client ID; a message resent with the same ID returns the original
+            instead of creating a second record, and each visitor's messages
+            are processed in order.
+        - title: Meeting the End User
+          text: >-
+            For instant messaging I use Socket.IO and SignalR. In Supbort.io
+            the Redis adapter lets several backend processes share the same
+            chat rooms; if Redis is unreachable, each process falls back to
+            its own memory and the chat carries on. In Velora every service
+            returns errors in the same shape, as RFC 9457 problem responses.
+        - title: Quality Control
+          text: >-
+            I prefer to test against real dependencies. Supbort.io's backend
+            integration suite has 320 tests; Seanscope's integration tests run
+            on real PostgreSQL, Kafka and Redis with Testcontainers.
+        - title: Uninterrupted Service
+          text: >-
+            Heavy work never keeps the API waiting. In MotionMeet a worker
+            drains the outbox continuously and the scheduler takes a timed
+            lease in PostgreSQL for each job, so the same job never runs in
+            two processes. Health checks and correlation IDs make a problem
+            easy to trace.
+      projects: [velora, supbort, chatapp]
+      stack: [dotnet, efcore, node, express, signalr, socketio, postgresql, sqlserver, redis]
+    - id: architecture
+      title: System Design
+      summary: >-
+        Service boundaries, message queues and event flows, so the parts grow
+        without breaking each other and no data is lost when something fails.
+      text: >-
+        System design means deciding in advance what happens when something
+        goes wrong. When a service goes down, an order must not be left half
+        done, the same event must not be handled twice and no message may be
+        lost. I have built microservices in Velora, a modular monolith in
+        Seanscope and event flows around a single database in MotionMeet; in
+        all three, the data stays consistent even when something fails.
+      sections:
+        - title: Planning Ahead
+          text: >-
+            Not every system needs microservices. In Velora, Identity,
+            Catalog, Basket and Order are separate services with their own
+            data stores; Seanscope is a modular monolith where each module has
+            its own PostgreSQL schema and one binary runs in three roles
+            (http, live, background). The size of the load and the team sets
+            the boundaries.
+        - title: Prototype
+          text: >-
+            I draw the event flow before coding it: who publishes, who
+            listens, what happens on failure. In Velora an order starts with
+            an OrderCreated event and returns 202 Accepted; if the stock
+            reservation is rejected the order is cancelled before payment, and
+            if payment fails the reservation is released.
+        - title: A Strong Foundation
+          text: >-
+            A change and the event announcing it are written in the same
+            transaction (the transactional outbox); consumers drop duplicates
+            with an inbox, and messages that cannot be processed land in a
+            dead-letter queue. Velora has a durable RabbitMQ queue for every
+            service and event pair; in Seanscope market data flows through
+            Kafka's trades, quotes and bars topics.
+        - title: Meeting the End User
+          text: >-
+            Clients see the system through a single door. In Velora the Ocelot
+            API Gateway applies an identity pre-check, rate limits and
+            timeouts, and the services find each other through Consul. The
+            user sees one consistent API, not the four services behind it.
+        - title: Quality Control
+          text: >-
+            I verify the architecture with tests, not assumptions. Velora's
+            whole event matrix is tested by a verification script, and the
+            live test also covers concurrent stock contention and recovery
+            from a broker outage.
+        - title: Uninterrupted Service
+          text: >-
+            In a distributed system you have to see where a request goes.
+            Correlation IDs and OpenTelemetry traces follow an order from the
+            gateway to the database, and Seanscope keeps its recovery state
+            durable in Redis with AOF.
+      projects: [velora, seanscope, motionmeet]
+      stack: [rabbitmq, kafka, ocelot, consul, redis, postgresql, docker, opentelemetry]
+    - id: devops
+      title: Cloud and DevOps
+      summary: >-
+        Docker locally and Helm on Kubernetes, quality gates that check every
+        change before release, and metrics that keep watching after it.
+      text: >-
+        Code only creates value once it can be released safely. I set my
+        projects up to run in containers from the start: locally with one
+        Docker Compose command, on Kubernetes with Helm. Every change passes
+        automated checks before release and is watched through metrics and
+        traces after it.
+      sections:
+        - title: Planning Ahead
+          text: >-
+            I keep the gap between environments small from the start:
+            development, testing and release run on the same container
+            images, and configuration comes from environment variables. Velora
+            has separate verification scripts for Docker Compose, Helm and
+            Docker Desktop Kubernetes.
+        - title: Prototype
+          text: >-
+            A new app's first day starts with its Dockerfile. Skillence renders
+            on the server with React Router 7 and is packaged with a single
+            Dockerfile, so the same image runs the same way locally and on the
+            server.
+        - title: A Strong Foundation
+          text: >-
+            On Kubernetes the services are described in Helm charts, and
+            health checks keep a process that is not ready from taking
+            traffic. Supbort.io stores files on AWS S3 (compatible with R2 and
+            MinIO), and Velora's message transport can be switched between
+            RabbitMQ and Azure Service Bus.
+        - title: Meeting the End User
+          text: >-
+            Users should never notice the infrastructure. Supbort.io's chat
+            bubble is 25.6 KB gzipped and checked against a 35 KB budget at
+            build time, so a change that bloats it is caught before release.
+        - title: Quality Control
+          text: >-
+            Quality gates on GitHub Actions check every change before it is
+            merged. MotionMeet and Seanscope have k6 load scenarios, so how
+            the system behaves under load is measured, not guessed.
+        - title: Uninterrupted Service
+          text: >-
+            I keep watching after release. Seanscope has end-to-end
+            observability with OpenTelemetry, Prometheus, Jaeger and Grafana;
+            MotionMeet publishes its metrics with prom-client and ships an
+            importable Grafana dashboard.
+      projects: [velora, seanscope, motionmeet]
+      stack: [docker, kubernetes, helm, githubactions, aws, azure, opentelemetry, prometheus, grafana, k6]

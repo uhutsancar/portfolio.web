@@ -1,0 +1,185 @@
+{
+  "site": {
+    "role": "Full Stack Developer",
+    "titleTemplate": "%s | Uhut Sancar",
+    "defaultTitle": "Uhut Sancar | Full Stack Developer",
+    "slogan": "Ötesini Düşün, Daha İyisini Kur",
+    "sloganWords": [
+      "Ötesini Düşün",
+      "Daha İyisini Kur"
+    ]
+  },
+  "nav": {
+    "label": "Ana menü",
+    "home": "Ana sayfa",
+    "discover": "Keşfet",
+    "solutions": "Çözümler",
+    "projects": "Projeler",
+    "blog": "Blog",
+    "about": "Hakkımda",
+    "contact": "İletişim",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "skip": "İçeriğe geç",
+    "logo": "Uhut Sancar ana sayfa"
+  },
+  "lang": {
+    "label": "Dil",
+    "switchTo": "English",
+    "switchAria": "Switch to English",
+    "prompt": "Daha önce seçtiğiniz dil ile devam etmek ister misiniz?",
+    "yes": "Evet",
+    "dismiss": "Kapat, bu dilde kal"
+  },
+  "footer": {
+    "explore": "Keşfet",
+    "work": "Projeler",
+    "social": "Sosyal",
+    "allProjects": "Tüm projeler",
+    "email": "E-posta",
+    "rights": "Uhut Sancar",
+    "breadcrumb": "Konum"
+  },
+  "quick": {
+    "title": "Hızlı İletişim.",
+    "name": "Adınız",
+    "email": "E-posta",
+    "message": "Kısa mesajınız",
+    "submit": "İletişime geç",
+    "sending": "Gönderiliyor",
+    "consent": "Bu bilgilerin yalnızca size dönüş yapmak için kullanılmasını onaylıyorum.",
+    "more": "Daha ayrıntılı anlatmak ister misiniz?",
+    "moreLink": "İletişim formu",
+    "subject": "Hızlı iletişim"
+  },
+  "form": {
+    "errors": {
+      "name": "Lütfen adınızı yazın.",
+      "email": "Geçerli bir e-posta adresi yazın.",
+      "message": "Mesajınız en az 10 karakter olmalı.",
+      "consent": "Devam etmek için onay kutusunu işaretleyin."
+    },
+    "success": "Mesajınız ulaştı. En kısa sürede dönüş yapacağım.",
+    "failure": "Mesaj gönderilemedi. Biraz sonra tekrar deneyin ya da doğrudan {email} adresine yazın."
+  },
+  "contact": {
+    "seoTitle": "İletişim",
+    "seoDescription": "Uhut Sancar ile full stack ve frontend pozisyonları, freelance projeler ve iş birlikleri için iletişime geçin.",
+    "title": "İletişim",
+    "description": "Bir pozisyon, proje ya da iş birliği fikri için yazabilirsiniz. Mesajları kendim okuyup yanıtlıyorum.",
+    "locations": [
+      {
+        "flag": "tr",
+        "name": "Türkiye",
+        "lines": [
+          "Bursa",
+          "Ofiste, hibrit veya uzaktan"
+        ]
+      },
+      {
+        "flag": "globe",
+        "name": "Global",
+        "lines": [
+          "Uzaktan çalışmaya açık",
+          "UTC+3, Avrupa saatleriyle uyumlu"
+        ]
+      }
+    ],
+    "social": "Sosyal medyadan da ulaşabilirsiniz.",
+    "formTitle": "Hadi başlayalım!",
+    "formText": "Ne üzerinde çalışmak istediğinizi kısaca anlatın. Formu doldurmak istemezseniz doğrudan",
+    "formTextLink": "e-posta",
+    "formTextEnd": "gönderebilirsiniz.",
+    "fields": {
+      "name": "Ad soyad",
+      "email": "E-posta",
+      "company": "Şirket veya ekip",
+      "companyHint": "İsteğe bağlı",
+      "topic": "Ne için yazıyorsunuz?",
+      "message": "Mesajınız",
+      "messagePlaceholder": "Pozisyon, proje ya da fikrinizi birkaç cümleyle anlatın."
+    },
+    "topics": {
+      "job": "Tam zamanlı pozisyon",
+      "freelance": "Freelance proje",
+      "collab": "İş birliği",
+      "other": "Diğer"
+    },
+    "submit": "Mesajı gönder"
+  },
+  "projects": {
+    "back": "Projelere dön",
+    "overview": "Bu bir özet. Kaynak kodun tamamı GitHub'da.",
+    "stackTitle": "Teknolojiler",
+    "stackCaption": "Her ürün farklı; teknolojiyi problemin ihtiyacına göre seçiyorum.",
+    "architecture": "Mimari",
+    "architectureCaption": "Veri akışının sadeleştirilmiş hali.",
+    "highlights": "Öne çıkanlar",
+    "source": "Kaynak kodu",
+    "openRepo": "GitHub'da incele",
+    "next": "Sıradaki proje",
+    "featured": "Öne çıkan projeler",
+    "year": "Yıl",
+    "category": "Alan",
+    "stack": "Teknolojiler",
+    "repo": "Depo",
+    "detail": "Projeyi incele",
+    "contactTagline": "Benzer bir ürün mü düşünüyorsunuz? Konuşalım!",
+    "posts": "Bu projeden yazılar",
+    "live": "Canlı sürüm",
+    "meta": "Proje bilgileri"
+  },
+  "blog": {
+    "seoTitle": "Blog",
+    "seoDescription": "Gerçek zamanlı sistemler, mikroservisler, veri modelleme ve frontend performansı üzerine geliştirme notları.",
+    "title": "Blog",
+    "description": "Projelerimi geliştirirken karşılaştığım problemler ve bulduğum çözümler. Her yazı gerçek bir depodaki gerçek bir karardan çıktı.",
+    "minRead": "{n} dk okuma",
+    "all": "Tüm yazılar",
+    "back": "Blog",
+    "previous": "Önceki yazı",
+    "next": "Sonraki yazı",
+    "project": "İlgili proje",
+    "latest": "Son yazı",
+    "read": "Yazıyı oku",
+    "empty": "Bu dilde henüz yazı yok."
+  },
+  "credits": {
+    "seoTitle": "Görsel kaynakları",
+    "seoDescription": "Sitede kullanılan fotoğrafların yazarları ve lisansları.",
+    "title": "Görsel kaynakları",
+    "description": "Sitedeki fotoğraflar Wikimedia Commons'tan, açık lisanslarla ya da kamu malı olarak alındı. Proje ekran görüntüleri kendi depolarımdan.",
+    "author": "Fotoğraf",
+    "license": "Lisans",
+    "source": "Kaynak"
+  },
+  "error": {
+    "notFound": "Aradığınız sayfa burada değil.",
+    "notFoundText": "Bağlantı eski olabilir ya da sayfa taşınmış olabilir.",
+    "generic": "Bir şeyler ters gitti.",
+    "genericText": "Sayfayı yenilemeyi deneyin. Sorun sürerse bana yazın.",
+    "home": "Ana sayfa"
+  },
+  "home": {
+    "work": "Projeler",
+    "scroll": "Aşağı kaydır"
+  },
+  "about": {
+    "experience": "Deneyim",
+    "present": "Devam ediyor",
+    "toolbox": "Araç kutusu",
+    "toolboxCaption": "Her gün kullandıklarım ve projelerimde uçtan uca denediklerim.",
+    "visit": "Siteyi aç"
+  },
+  "tech": {
+    "previous": "Önceki teknolojiler",
+    "next": "Sonraki teknolojiler"
+  },
+  "solutions": {
+    "back": "Çözümlere dön",
+    "overview": "Bu bir genel bakış; ihtiyacınız için bana yazın!",
+    "stackTitle": "Teknolojiler",
+    "stackCaption": "Her ürün farklı; teknolojiyi alışkanlığa göre değil, probleme göre seçiyorum!",
+    "more": "Diğer çözümler"
+  }
+}

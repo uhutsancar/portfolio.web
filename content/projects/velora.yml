@@ -1,21 +1,198 @@
-title: Velora — dağıtık e-ticaret altyapısı
-description: >-
-  .NET 8 ile geliştirdiğim, mikroservis mimarisine dayalı e-ticaret altyapısı.
-  Identity, Catalog, Basket, Order, Payment ve Notification servisleri kendi
-  veritabanlarıyla ayrı ayrı çalışıyor; istemciler Ocelot tabanlı API
-  Gateway üzerinden tek adrese gidiyor. Servisler arası iletişimi
-  BuildingBlocks altında yazdığım event bus katmanıyla kurdum: sözleşmeler
-  soyut tutuluyor, RabbitMQ ve Azure Service Bus implementasyonları arasında
-  konfigürasyondan geçiş yapılabiliyor. Sipariş–ödeme akışı integration
-  event'ler üzerinden yürüyor, altyapı bileşenleri Docker Compose ile ayağa
-  kalkıyor.
-image: /images/projects-3.avif
-url: https://github.com/uhutsancar/Velora
-tags:
-  - .NET
-  - C#
-  - Mikroservis
-  - RabbitMQ
-  - Ocelot
-  - Docker
-date: 2026-07-03
+slug: velora
+order: 2
+featured: true
+name: Velora
+year: '2026'
+repo: https://github.com/uhutsancar/Velora
+icon: i-lucide-shopping-bag
+visual: velora
+visualAlt:
+  tr: Velora yönetim paneli; bir siparişin olay akışı adım adım ilerliyor.
+  en: The Velora back office, with one order's event flow advancing step by step.
+category:
+  tr: Mikroservis e-ticaret
+  en: Microservice e-commerce
+summary:
+  tr: Müşteri mağazası, yetki tabanlı yönetim paneli ve asenkron ödeme akışı olan mikroservis e-ticaret platformu.
+  en: A microservice e-commerce platform with a customer storefront, a permission-aware back office and an asynchronous checkout.
+intro:
+  tr: >-
+    Velora, SellingBuddy mikroservis çözümünün üzerine kurduğum ve üretim
+    koşullarını düşünerek geliştirdiğim bir e-ticaret platformu. Uygulamada
+    sahte API katmanı yok: yerelde SQL Server, Redis, RabbitMQ ve Consul ile
+    çalışıyor; tüm sistem Docker Compose veya Docker Desktop Kubernetes
+    üzerinde ayağa kalkıyor.
+  en: >-
+    Velora is an e-commerce platform I built on the original SellingBuddy
+    microservice solution, with production conditions in mind. There is no
+    mock API layer: locally it runs on SQL Server, Redis, RabbitMQ and Consul,
+    and the whole system also runs on Docker Compose or Docker Desktop
+    Kubernetes.
+stack:
+  - dotnet
+  - aspnet
+  - efcore
+  - ocelot
+  - consul
+  - rabbitmq
+  - azure
+  - sqlserver
+  - redis
+  - react
+  - typescript
+  - vite
+  - redux
+  - tailwind
+  - mui
+  - echarts
+  - i18next
+  - docker
+  - kubernetes
+  - helm
+  - opentelemetry
+  - githubactions
+  - playwright
+  - vitest
+sections:
+  - title:
+      tr: Servisler ve sınırları
+      en: Services and their boundaries
+    body:
+      tr: >-
+        Identity kullanıcıları, rolleri ve izinleri; Catalog ürünleri,
+        kategorileri, kampanyaları ve stoğu; Basket sepeti, favorileri ve
+        kuponları; Order sipariş durum makinesini ve saga koordinasyonunu
+        yönetiyor. Her servisin kendi veri deposu var. İstemciler yalnızca
+        Ocelot API Gateway ile konuşuyor; gateway kimlik ön kontrolü, hız
+        sınırı ve zaman aşımı uyguluyor.
+      en: >-
+        Identity owns users, roles and permissions; Catalog owns products,
+        categories, promotions and stock; Basket owns the basket, wishlist and
+        coupons; Order owns the order state machine and saga coordination.
+        Each service has its own data store. Clients only talk to the Ocelot
+        API Gateway, which applies authentication pre-checks, rate limits and
+        timeouts.
+  - title:
+      tr: Idempotent ödeme akışı
+      en: An idempotent checkout
+    body:
+      tr: >-
+        Basket, Catalog'dan sunucu tarafında hesaplanmış bir fiyat teklifi
+        alıyor ve isteği idempotency key ile payload hash'iyle koruyor. Sonra
+        OrderCreated olayını yayınlayıp 202 Accepted dönüyor. Catalog stoğu
+        transaction içinde rezerve ediyor; rezervasyon reddedilirse sipariş
+        ödemeden önce iptal ediliyor, ödeme başarısız olursa rezervasyon geri
+        bırakılıyor.
+      en: >-
+        Basket asks Catalog for a server-authoritative quote and protects the
+        request with an idempotency key and a payload hash. It then publishes
+        OrderCreated and returns 202 Accepted. Catalog reserves stock inside a
+        transaction; a rejected reservation cancels the order before payment,
+        and a failed payment releases the reservation.
+  - title:
+      tr: Mesajlaşma, RabbitMQ ve Azure Service Bus
+      en: Messaging on RabbitMQ and Azure Service Bus
+    body:
+      tr: >-
+        Etkin taşıyıcı RabbitMQ; Azure Service Bus açıkça seçilebilen ikinci
+        bir taşıyıcı olarak hazır. Her servis-olay çifti için kalıcı bir kuyruk
+        ve servise özel dead-letter exchange var. Order ve Catalog giden
+        entegrasyon olaylarını transactional outbox tablolarına yazıyor.
+        Olay matrisinin tamamı bir doğrulama betiğiyle test ediliyor.
+      en: >-
+        RabbitMQ is the active transport, with Azure Service Bus ready as an
+        explicit opt-in. Every service and event pair has a durable queue and
+        a service-specific dead-letter exchange. Order and Catalog write
+        outgoing integration events to transactional outboxes, and the whole
+        event matrix is exercised by a verification script.
+  - title:
+      tr: İki ayrı arayüz
+      en: Two separate frontends
+    body:
+      tr: >-
+        Mağaza Redux Toolkit/RTK Query, Tailwind CSS, Framer Motion ve
+        i18next ile; yönetim paneli MUI, Data Grid ve ECharts ile yazıldı. İkisi
+        de pnpm workspace içinde ayrı ayrı deploy edilebiliyor. Demo kataloğu
+        47 ürün, 8 marka, 23 alt kategori, 6 kampanya ve 5 kupon içeriyor.
+      en: >-
+        The storefront uses Redux Toolkit/RTK Query, Tailwind CSS, Framer
+        Motion and i18next; the back office uses MUI, Data Grid and ECharts.
+        Both deploy independently from one pnpm workspace. The demo catalogue
+        has 47 products, 8 brands, 23 subcategories, 6 campaigns and 5
+        coupons.
+highlights:
+  tr:
+    - Sunucu tarafında hesaplanan fiyat, kalıcı stok rezervasyonu ve servis başına dead-letter kuyrukları.
+    - Dönen refresh token'lar, roller ve ince taneli izinlerle kimlik yönetimi.
+    - Ortak RFC 9457 hata cevapları, sağlık kontrolleri, korelasyon kimlikleri ve OpenTelemetry.
+    - Docker Compose, Helm ve Docker Desktop Kubernetes için otomatik doğrulama betikleri.
+    - Canlı test, eşzamanlı stok yarışını ve broker kesintisinden dönüşü de kapsıyor.
+  en:
+    - Server-authoritative pricing, durable stock reservations and per-service dead-letter queues.
+    - Identity with rotating refresh tokens, roles and fine-grained permissions.
+    - Shared RFC 9457 error responses, health probes, correlation IDs and OpenTelemetry.
+    - Automated verification scripts for Docker Compose, Helm and Docker Desktop Kubernetes.
+    - The live test covers concurrent stock contention and recovery from a broker outage.
+diagram:
+  columns:
+    -
+      - id: store
+        label: Storefront
+        note:
+          tr: React, RTK Query
+          en: React, RTK Query
+      - id: admin
+        label: Back office
+        note:
+          tr: React, MUI
+          en: React, MUI
+    -
+      - id: gateway
+        label: Ocelot gateway
+        note:
+          tr: Consul ile keşif
+          en: Consul discovery
+    -
+      - id: identity
+        label: Identity
+      - id: catalog
+        label: Catalog
+      - id: basket
+        label: Basket
+      - id: order
+        label: Order
+    -
+      - id: broker
+        label: RabbitMQ
+        note:
+          tr: Azure Service Bus seçilebilir
+          en: Azure Service Bus opt-in
+    -
+      - id: payment
+        label: Payment
+      - id: notification
+        label: Notification
+  edges:
+    - from: store
+      to: gateway
+    - from: admin
+      to: gateway
+    - from: gateway
+      to: identity
+    - from: gateway
+      to: catalog
+    - from: gateway
+      to: basket
+    - from: gateway
+      to: order
+    - from: basket
+      to: broker
+      label: OrderCreated
+    - from: catalog
+      to: broker
+    - from: order
+      to: broker
+    - from: broker
+      to: payment
+    - from: broker
+      to: notification

@@ -1,0 +1,198 @@
+slug: seanscope
+order: 1
+featured: true
+name: Seanscope
+year: '2026'
+repo: https://github.com/uhutsancar/seanscope
+icon: i-lucide-candlestick-chart
+visual: seanscope
+visualAlt:
+  tr: Seanscope terminali; izleme listesi, canlı mum grafiği ve emir formu yan yana.
+  en: The Seanscope terminal with a watchlist, a live candlestick chart and an order form side by side.
+category:
+  tr: Gerçek zamanlı finans
+  en: Real-time finance
+summary:
+  tr: BIST ve ABD hisselerini tek çalışma alanında izleyip grafikten sanal emir verilen web tabanlı borsa terminali.
+  en: A web market terminal for following BIST and US stocks in one workspace and placing paper orders from the chart.
+intro:
+  tr: >-
+    Seanscope, borsa verisini canlı izlemek ve gerçek para riske atmadan
+    emir denemek için yaptığım bir terminal. Paneller sürüklenerek
+    yerleştiriliyor, grafikler canlı akıyor ve emirler bir simülasyon
+    motorunda gerçekleşiyor. Fiyat akışı sentetik olarak üretilebiliyor ya da
+    gerçek sağlayıcılardan (BIST için apinoktam, ABD için Alpaca) alınıyor.
+  en: >-
+    Seanscope is a terminal I built to follow market data live and try orders
+    without risking real money. Panels are dragged into place, charts stream
+    live and orders fill in a simulation engine. The price feed can be
+    generated synthetically or taken from real providers (apinoktam for BIST,
+    Alpaca for the US).
+stack:
+  - dotnet
+  - aspnet
+  - efcore
+  - signalr
+  - kafka
+  - redis
+  - postgresql
+  - react
+  - typescript
+  - vite
+  - tanstack
+  - zustand
+  - zod
+  - opentelemetry
+  - prometheus
+  - jaeger
+  - grafana
+  - docker
+  - xunit
+  - playwright
+  - vitest
+  - k6
+sections:
+  - title:
+      tr: Çalışma alanı
+      en: The workspace
+    body:
+      tr: >-
+        Dockview ile sürüklenip bırakılan dokuz panel tipi var: izleme
+        listesi, grafik, emir formu, enstrüman detayı, emirler, pozisyonlar,
+        bakiye, gerçekleşmeler ve alarmlar. Aynı bağlantı grubundaki paneller
+        seçili sembolü paylaşıyor; bir panel ayrı bir tarayıcı penceresine
+        taşınabiliyor. Kullanıcı başına 10 çalışma alanı, alan başına 20 panel
+        sınırı var.
+      en: >-
+        Nine panel types are dragged into place with Dockview: watchlist,
+        chart, order form, instrument details, orders, positions, balance,
+        fills and alerts. Panels in the same link group share the selected
+        symbol, and a panel can move into its own browser window. Each user
+        gets up to 10 workspaces with at most 20 panels each.
+  - title:
+      tr: Fiyatı React state'ine yazmadan canlı grafik
+      en: Live charts without React state
+    body:
+      tr: >-
+        Fiyat güncellemeleri SignalR (MessagePack) ile geliyor ama React
+        state'ine hiç yazılmıyor; doğrudan grafik serisine ve satır
+        aboneliklerine gidiyor, tarayıcıda requestAnimationFrame ile
+        toplanıyor. Sunucu tarafında canlı kotasyonlar 250 ms'de bir
+        birleştiriliyor. Bağlantı koptuğunda grafik eksik mumları kendisi
+        tamamlıyor.
+      en: >-
+        Price updates arrive over SignalR (MessagePack) but never touch React
+        state; they go straight to the chart series and row subscriptions and
+        are batched per animation frame in the browser. On the server, live
+        quotes are conflated every 250 ms. When the connection drops and
+        returns, the chart fills in the missing candles itself.
+  - title:
+      tr: Modüler monolit ve teslim garantileri
+      en: Modular monolith and delivery guarantees
+    body:
+      tr: >-
+        API; Identity, MarketRead, Workspace, PaperTrading ve Alerts
+        modüllerinden oluşan bir modüler monolit. Her modülün kendi DbContext'i
+        ve PostgreSQL şeması var. Tek binary üç rolde çalışıyor (http, live,
+        background). Emir ve alarm olayları outbox üzerinden yayınlanıyor,
+        tüketiciler inbox ile tekrarları eliyor, işlenemeyen mesajlar dlq.v1
+        kuyruğuna düşüyor.
+      en: >-
+        The API is a modular monolith of Identity, MarketRead, Workspace,
+        PaperTrading and Alerts. Each module has its own DbContext and
+        PostgreSQL schema. One binary runs in three roles (http, live,
+        background). Order and alert events are published through an outbox,
+        consumers drop duplicates with an inbox, and messages that cannot be
+        processed go to dlq.v1.
+  - title:
+      tr: Sanal emir motoru
+      en: The paper trading engine
+    body:
+      tr: >-
+        Piyasa ve limit emirleri, günlük ya da iptal edilene kadar geçerli
+        (GTC) süreyle veriliyor. Kısmi gerçekleşme, komisyon ve limit emirler
+        için bakiye rezervasyonu var. Aynı emir iki kez gönderilirse ikinci
+        istek mevcut emri döndürüyor (idempotency key). Her hesap 1.000.000
+        TRY ve 50.000 USD ile açılıyor.
+      en: >-
+        Market and limit orders run with day or good-till-cancelled time in
+        force, with partial fills, commission and balance reservation for
+        limit orders. Sending the same order twice returns the existing order
+        (idempotency key). Every account opens with 1,000,000 TRY and 50,000
+        USD.
+highlights:
+  tr:
+    - 28 BIST ve 22 ABD hissesi için gerçekçi sentetik piyasa; ilk açılışta 30 günlük geçmiş üretiyor.
+    - Kafka 4.4 (KRaft) üzerinde trades, quotes ve bars konuları; Redis AOF ile kurtarma durumu.
+    - Gerçek PostgreSQL, Kafka ve Redis ile çalışan entegrasyon testleri (Testcontainers).
+    - OpenTelemetry, Prometheus, Jaeger ve Grafana ile uçtan uca izleme; k6 yük senaryoları.
+    - Gerçek emir yok; aracı kurum emir ve hesap adresleri uygulama tarafından engelleniyor.
+  en:
+    - A realistic synthetic market for 28 BIST and 22 US stocks, with 30 days of history generated on first start.
+    - Trades, quotes and bars topics on Kafka 4.4 (KRaft); recovery state in Redis with AOF.
+    - Integration tests against real PostgreSQL, Kafka and Redis (Testcontainers).
+    - End-to-end observability with OpenTelemetry, Prometheus, Jaeger and Grafana; k6 load scenarios.
+    - No real orders; brokerage order and account hosts are blocked by the application.
+diagram:
+  columns:
+    -
+      - id: worker
+        label: Market worker
+        note:
+          tr: Sentetik akış veya sağlayıcı
+          en: Synthetic feed or provider
+    -
+      - id: kafka
+        label: Apache Kafka
+        note:
+          tr: trades, quotes, bars
+          en: trades, quotes, bars
+    -
+      - id: bars
+        label: bar-builder
+      - id: market
+        label: MarketRead
+        note:
+          tr: canlı yayın rolü
+          en: live fan-out role
+      - id: paper
+        label: PaperTrading
+      - id: alerts
+        label: Alerts
+    -
+      - id: postgres
+        label: PostgreSQL
+      - id: redis
+        label: Redis
+    -
+      - id: web
+        label: React SPA
+        note:
+          tr: Dockview, Lightweight Charts
+          en: Dockview, Lightweight Charts
+  edges:
+    - from: worker
+      to: kafka
+    - from: kafka
+      to: bars
+    - from: kafka
+      to: market
+    - from: kafka
+      to: paper
+    - from: kafka
+      to: alerts
+    - from: bars
+      to: postgres
+    - from: bars
+      to: redis
+    - from: paper
+      to: postgres
+    - from: alerts
+      to: postgres
+    - from: market
+      to: web
+      label: SignalR
+    - from: paper
+      to: web
+    - from: alerts
+      to: web

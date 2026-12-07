@@ -1,0 +1,30 @@
+slug: twitter-clone
+order: 21
+featured: false
+name: Twitter Clone
+year: '2025'
+repo: https://github.com/uhutsancar/twitter-clone.web
+icon: i-lucide-at-sign
+visual: 'screen:feed'
+visualAlt:
+  tr: 'Uzun akışları TanStack Virtual ile sanallaştıran, modalları Headless UI ile kuran bir sosyal akış arayüzü.'
+  en: A social feed interface that virtualises long timelines with TanStack Virtual and builds its modals with Headless UI.
+category:
+  tr: Sosyal akış arayüzü
+  en: Social feed interface
+summary:
+  tr: 'Uzun akışları TanStack Virtual ile sanallaştıran, modalları Headless UI ile kuran bir sosyal akış arayüzü.'
+  en: A social feed interface that virtualises long timelines with TanStack Virtual and builds its modals with Headless UI.
+intro:
+  tr: 'Uzun akışları TanStack Virtual ile sanallaştıran, modalları Headless UI ile kuran bir sosyal akış arayüzü.'
+  en: A social feed interface that virtualises long timelines with TanStack Virtual and builds its modals with Headless UI.
+stack:
+  - react
+  - redux
+  - tanstack
+  - reactrouter
+  - tailwind
+sections: []
+highlights:
+  tr: []
+  en: []

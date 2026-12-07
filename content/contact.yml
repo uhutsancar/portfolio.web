@@ -1,9 +1,0 @@
-title: Birlikte çalışalım
-description: Bir pozisyon, proje veya iş birliği için aklınızda bir şey varsa mesaj bırakın; en kısa sürede dönüş yapıyorum
-form:
-  submitLabel: Mesaj Gönder
-  successMessage: Mesajınız ulaştı, teşekkürler. En kısa sürede size dönüş yapacağım.
-  errorMessage: Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya sancaruhut@gmail.com adresine yazın.
-seo:
-  title: İletişim
-  description: Uhut Sancar ile frontend geliştirme, full-stack projeler ve iş birliği fırsatları için iletişime geçin.

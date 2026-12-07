@@ -1,0 +1,95 @@
+seo:
+  title: Hakkımda
+  description: >-
+    Uhut Sancar: Bursa'da yaşayan, 2023'ten bu yana Nuxt, Vue, Angular ve React
+    ile ürün geliştiren; backend, mobil ve cloud tarafında da çalışan full stack
+    odaklı frontend geliştirici.
+
+title: Hakkımda
+subtitle: Her gün bir adım daha ileri!
+
+years:
+  value: '+3'
+  label: Yıllık Sektör Deneyimi
+
+bio:
+  - >-
+    Merhaba, ben Uhut Sancar. Bursa'da yaşıyorum ve 2023'ten bu yana
+    profesyonel olarak web uygulamaları geliştiriyorum. Kütahya Dumlupınar
+    Üniversitesi Bilgisayar Mühendisliği bölümünü 3.38/4 ortalamayla
+    tamamladım; lisanstan önce İngilizce hazırlık programını bitirdim.
+  - >-
+    En çok frontend tarafında çalışıyorum. Yine de bir ürünü yalnızca
+    arayüzden ibaret görmediğim için backend geliştirme, veri modelleme, mobil
+    uygulama ve cloud servisleri üzerinde de çalışıyorum. Bu sitedeki
+    projelerin her biri bir özelliği arayüzden veritabanına kadar uçtan uca
+    kurma denemesi.
+  - >-
+    Nuxt ve Vue ile TypeScript tabanlı, SSR destekli uygulamalar geliştiriyorum.
+    Angular tarafında SSR, hydration, RxJS, guard, interceptor ve reactive
+    form; React tarafında Redux Toolkit, React Router ve lazy route yapıları
+    üzerinde çalıştım. Backend'de .NET, Node.js, PostgreSQL ve MongoDB;
+    mesajlaşmada Kafka ve RabbitMQ; dağıtımda Docker, AWS ve Azure kullanıyorum.
+  - >-
+    Bir sayfanın masaüstünde doğru görünmesini yeterli bulmuyorum. Farklı ekran
+    boyutlarında bozulmaması, mobilde klavye ve modal davranışlarının doğru
+    çalışması, yüklenme ve hata durumlarının düzgün gösterilmesi benim için en
+    az görsel sonuç kadar önemli.
+
+banner:
+  title: Ötesini Düşün, Daha İyisini Kur
+
+values:
+  title: Değerler
+  items:
+    - Her ekran boyutunda, klavyeyle ve yavaş bağlantıda da çalışan arayüzler kurmak
+    - Yüklenme, boş ve hata durumlarını asıl ekran kadar özenle tasarlamak
+    - Sorumlulukları net component'ler, doğru tanımlanmış tipler ve tekrar etmeyen kod yazmak
+    - Veri modelini uygulamanın sorgulama şekline göre kurmak, index ve sorgu maliyetini baştan düşünmek
+    - Erişilebilirliği, SEO'yu ve performansı sonradan eklenen işler değil, ürünün parçası saymak
+    - Mevcut bir projenin yapısını anlamak ve takımın standartlarına uymak
+    - Kararları yazıya dökmek, code review'u birlikte öğrenmenin aracı olarak görmek
+
+experience:
+  title: Deneyim
+  items:
+    - role: Yazılım Geliştirici Stajyeri
+      company: trex
+      period: '2026'
+      url: https://trex.com.tr/tr/
+      text: >-
+        Full-time stajyer olarak Nuxt, Nuxt UI, Vue, TypeScript ve Pinia ile
+        landing page ve dashboard uygulamaları geliştirdim.
+    - role: Junior Frontend Developer
+      company: Diam&Tech
+      period: 2023 – 2025
+      url: https://www.linkedin.com/company/diamntech/home/
+      text: >-
+        İki yıl part-time olarak Angular ve React ile müşteri odaklı web
+        uygulamaları geliştirdim: component mimarisi, REST API entegrasyonları,
+        responsive tasarım, erişilebilirlik, SSR, SEO ve performans. Farklı
+        zaman dilimlerindeki uluslararası ekiplerle çalıştım, code review
+        süreçlerine katıldım.
+    - role: Bilgisayar Mühendisliği
+      company: Kütahya Dumlupınar Üniversitesi
+      period: 2021 – 2026
+      text: >-
+        3.38/4 ortalamayla tamamladım. Lisanstan önce İngilizce hazırlık
+        programını bitirdim.
+
+principles:
+  - title: Misyon
+    text: >-
+      Verilen tasarımı yalnızca kodlayan değil; ürünün mimarisine, performansına
+      ve kullanıcı deneyimine katkı sağlayan bir geliştirici olmak. Bir özelliği
+      arayüzden veritabanına kadar uçtan uca düşünmek ve mevcut bir projeye
+      sürdürülebilir çözümler eklemek.
+  - title: Vizyon
+    text: >-
+      Frontend deneyimimi backend, mobil ve cloud teknolojileriyle birleştirerek
+      uçtan uca ürün geliştirebilen bir yazılım mühendisi olarak büyümek;
+      ölçeklenen, gözlemlenebilen ve uzun süre bakımı yapılabilen sistemler
+      kurmak.
+
+contact:
+  tagline: Bir sonraki ekibinize katılmaya hazırım!

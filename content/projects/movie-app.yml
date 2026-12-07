@@ -1,0 +1,30 @@
+slug: movie-app
+order: 22
+featured: false
+name: Movie App
+year: '2026'
+repo: https://github.com/uhutsancar/movie-app.web
+icon: i-lucide-clapperboard
+visual: 'screen:media'
+visualAlt:
+  tr: "Nuxt UI ile film arama, listeleme ve favoriler; durum Pinia'da."
+  en: 'Film search, listings and favourites built with Nuxt UI, with state in Pinia.'
+category:
+  tr: Film keşfi
+  en: Film discovery
+summary:
+  tr: "Nuxt UI ile film arama, listeleme ve favoriler; durum Pinia'da."
+  en: 'Film search, listings and favourites built with Nuxt UI, with state in Pinia.'
+intro:
+  tr: "Nuxt UI ile film arama, listeleme ve favoriler; durum Pinia'da."
+  en: 'Film search, listings and favourites built with Nuxt UI, with state in Pinia.'
+stack:
+  - nuxt
+  - vue
+  - nuxtui
+  - pinia
+  - typescript
+sections: []
+highlights:
+  tr: []
+  en: []

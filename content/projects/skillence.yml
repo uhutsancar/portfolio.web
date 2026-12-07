@@ -1,16 +1,79 @@
-title: Skillence — yapay zeka destekli CV analizi
-description: >-
-  Yüklenen CV'yi seçilen iş ilanıyla karşılaştırıp yapay zeka desteğiyle geri
-  bildirim veren uygulama. React Router 7 ile dosya tabanlı yönlendirme,
-  pdfjs ile tarayıcıda PDF ayrıştırma, react-dropzone ile dosya yükleme ve
-  Zustand ile state yönetimi kullandım. Yüklenme, hatalı dosya ve boş sonuç
-  durumlarını arayüzde ayrı ayrı ele aldım.
-image: /images/skillence.webp
-url: https://github.com/uhutsancar/skillence.web
-tags:
-  - React
-  - React Router
-  - Zustand
-  - Tailwind CSS
-  - AI
-date: 2025-09-04
+slug: skillence
+order: 8
+featured: true
+name: Skillence
+year: '2025'
+repo: https://github.com/uhutsancar/skillence.web
+icon: i-lucide-file-search
+visual: 'screen:document'
+visualAlt:
+  tr: "Yüklenen CV'nin yanında ATS puanı, eşleşen anahtar kelimeler ve öneriler gösteren bir analiz ekranı."
+  en: 'An analysis screen showing an ATS score, matched keywords and suggestions beside the uploaded resume.'
+category:
+  tr: Yapay zekâ ile CV analizi
+  en: AI resume analysis
+summary:
+  tr: Yüklenen CV'yi iş ilanına göre değerlendiren, ATS puanı ve bölüm bölüm geri bildirim veren web uygulaması.
+  en: A web app that reviews an uploaded resume against a job posting, with an ATS score and section-by-section feedback.
+intro:
+  tr: >-
+    Skillence'a bir CV'yi PDF olarak yüklüyorsunuz, başvurduğunuz pozisyonu
+    ve ilanı yazıyorsunuz; uygulama CV'yi ATS uyumu, içerik, yapı, ton ve
+    beceriler açısından puanlıyor ve her başlık için somut öneriler veriyor.
+    Daha önce analiz edilen CV'ler bir listede saklanıyor.
+  en: >-
+    You upload a resume to Skillence as a PDF and enter the role and the job
+    posting; the app scores the resume for ATS fit, content, structure, tone
+    and skills, with specific suggestions under each heading. Earlier reviews
+    are kept in a list.
+stack:
+  - react
+  - reactrouter
+  - typescript
+  - tailwind
+  - zustand
+  - pdfjs
+  - puter
+  - docker
+sections:
+  - title:
+      tr: PDF'ten görüntüye, görüntüden geri bildirime
+      en: From PDF to image to feedback
+    body:
+      tr: >-
+        Dosya react-dropzone ile alınıyor, pdf.js ile ilk sayfası görüntüye
+        çevriliyor. PDF ve görüntü Puter.js'in dosya sisteminde, analiz sonucu
+        anahtar-değer deposunda saklanıyor. Yapay zekâya ilan bilgisiyle
+        birlikte belirli bir JSON şeması isteniyor ve cevap bu şemaya göre
+        ekrana yerleşiyor.
+      en: >-
+        The file comes in through react-dropzone and pdf.js turns its first
+        page into an image. The PDF and the image are stored in Puter.js's
+        file system and the review in its key-value store. The AI is asked
+        for a fixed JSON shape together with the job details, and the answer
+        is laid out on screen from that shape.
+  - title:
+      tr: Puanları okunur kılmak
+      en: Making the scores readable
+    body:
+      tr: >-
+        Genel puan bir gauge ile, alt puanlar rozet ve dairelerle gösteriliyor;
+        ayrıntılar akordeon içinde iyi yönler ve geliştirilecek yönler olarak
+        ayrılıyor. React Router 7 ile sunucu tarafında render ediliyor,
+        Dockerfile ile paketleniyor.
+      en: >-
+        The overall score is shown on a gauge and the sub-scores as badges and
+        circles; details are split into strengths and improvements inside an
+        accordion. It is server-rendered with React Router 7 and packaged with
+        a Dockerfile.
+highlights:
+  tr:
+    - Puter.js ile giriş, dosya depolama ve yapay zekâ çağrıları; ayrı bir backend yok.
+    - Zustand ile Puter oturumu ve servis durumu.
+    - Geçmiş analizler listesi ve tüm veriyi silme ekranı.
+    - Tailwind CSS ile duyarlı arayüz.
+  en:
+    - Sign-in, file storage and AI calls through Puter.js, with no separate backend.
+    - The Puter session and service state in Zustand.
+    - A list of past reviews and a screen to wipe all data.
+    - A responsive interface in Tailwind CSS.

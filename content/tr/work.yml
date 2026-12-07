@@ -1,0 +1,420 @@
+seo:
+  title: Projeler
+  description: >-
+    Canlı borsa terminali, mikroservis e-ticaret, gömülebilir canlı destek ve
+    antrenman sosyal ağı: Uhut Sancar'ın uçtan uca geliştirdiği projeler,
+    mimarileri ve teknolojileri.
+
+notice: Bu sayfalardaki projelerin kaynak kodu GitHub'da açık. Merak ettiğiniz bir ayrıntı olursa sorun!
+
+headline:
+  emphasis: Daha fazlasını isteyenler
+  rest: için daha fazlasını geliştiriyorum!
+
+intro: >-
+  Yalnızca arayüz yazmıyorum; aynı projede veri modelini, servisleri,
+  kuyrukları, testleri ve kurulumu da kuruyorum. Öne çıkan dört ürünün her
+  biri Docker ile yerelde ayağa kalkıyor ve kendi test takımıyla geliyor.
+
+process:
+  title: Bir ürünü nasıl geliştiriyorum?
+  steps:
+    - title: Problemi anlamak
+      text: >-
+        İlk adım kullanıcıyı ve iş akışını anlamak: kim, hangi ekranda, ne
+        bekliyor; veri nereden gelip nereye gidiyor? Başarılı senaryonun
+        yanında yüklenme, boş veri, yetki ve bağlantı hatalarını da baştan
+        yazıyorum.
+    - title: Araştırma ve analiz
+      text: >-
+        Benzer ürünlerin nasıl çözdüğüne bakıyor, teknolojiyi alışkanlıkla
+        değil ihtiyaçla seçiyorum. Gerçek zamanlı fiyat akışı için Kafka ve
+        SignalR, gömülü bir sohbet balonu için bağımlılıksız bir script gibi.
+    - title: Planlama
+      text: >-
+        Servis sınırlarını, veri modelini ve olay akışını çiziyorum. Önce
+        sözleşmeler, sonra ekranlar: web, mobil ve backend aynı tipleri
+        paylaştığında hatalar derleme anında yakalanıyor.
+    - title: Geliştirme
+      text: >-
+        Küçük ve geri alınabilir adımlarla ilerliyorum. Idempotent istekler,
+        transactional outbox ve tip güvenli sorgular, sistem büyüdükçe
+        karmaşanın kontrol altında kalmasını sağlıyor.
+    - title: Test
+      text: >-
+        Birim, entegrasyon, uçtan uca ve yük testleri: xUnit, Vitest,
+        Playwright ve k6. Eşzamanlı stok yarışı ya da broker kesintisi gibi
+        zor senaryolar da test takımında.
+    - title: Yayına alma
+      text: >-
+        Docker Compose ile yerelde, Helm ile Kubernetes üzerinde. GitHub
+        Actions'taki kalite kapıları her değişikliği yayından önce kontrol
+        ediyor.
+    - title: Gözlem ve destek
+      text: >-
+        Metrikler, iz kayıtları ve sağlık kontrolleri yayından sonra da
+        sistemin ne yaptığını gösteriyor. Ürün yayına çıktıktan sonra da
+        ölçüp iyileştirmeye devam ediyorum.
+
+band:
+  title: Fikirlerinizi Hayata Geçirin
+  text: >-
+    İhtiyacınıza göre çalışan, ürünü uçtan uca düşünen bir geliştirici
+    arıyorsanız; bilgimi ve deneyimimi ekibinize katmaya hazırım!
+  note: >-
+    İşiniz teknoloji olmasa da teknolojiye ihtiyacınız olabilir. Yeni bir
+    ürün ya da var olan bir sistem için yazabilirsiniz.
+
+capabilities:
+  title: Neler yapabilirim?
+  items:
+    - title: Ürününüzü hızlı ve bulunur hale getiririm
+      text: >-
+        Sunucu tarafında render edilen, arama motorlarının okuyabildiği ve
+        mobilde de hızlı açılan web uygulamaları geliştiririm.
+    - title: Gerçek zamanlı akışlar kurarım
+      text: >-
+        Fiyatların, mesajların ve bildirimlerin gecikmeden ulaşması için
+        SignalR, Socket.IO, Kafka ve Redis ile çalışırım.
+    - title: Güvenliği baştan düşünürüm
+      text: >-
+        Dönen refresh token'lar, rol ve izin tabanlı yetkilendirme, imzalı
+        ziyaretçi token'ları ve maskelenen kişisel veri.
+    - title: Tekrarlayan işi azaltırım
+      text: >-
+        API dışında çalışan worker'lar, kilitli zamanlanmış görevler ve
+        otomatik kontrollerle ekibin elle yaptığı işi azaltırım.
+    - title: Kullanıcı deneyimini en üstte tutarım
+      text: >-
+        Her ekran boyutunda bozulmayan, klavyeyle kullanılabilen, yüklenme ve
+        hata durumlarını düzgün gösteren arayüzler.
+    - title: Ölçer ve iyileştiririm
+      text: >-
+        OpenTelemetry, Prometheus ve Grafana ile sistemi izler; k6 yük
+        testleriyle darboğazı yayından önce bulurum.
+    - title: Ölçeklenebilir sistemler kurarım
+      text: >-
+        Konteynerler, mesaj kuyrukları ve servis sınırları; sistem büyüdükçe
+        parçalar birbirini kırmadan büyür.
+
+topics:
+  title: Çalışırken üzerinde durduğum konular
+  items:
+    - title: Hibrit Uygulamalar
+      text: Aynı sözleşmeyi paylaşan web, mobil ve backend.
+      image: /images/photos/laptop-phone.jpg
+      alt: Dizüstü bilgisayarının başında, elinde akıllı telefonla çalışan biri.
+    - title: Gerçek Zaman
+      text: Düşük gecikmeyle sürekli güncellenen fiyatlar ve mesajlar.
+      image: /images/photos/realtime.webp
+      alt: Siyah zemin üzerinde gümüş renkli mekanik bir kronometre.
+    - title: Bulut Altyapısı
+      text: Docker ile her ortamda aynı çalışan, Kubernetes'te ölçeklenen servisler.
+      image: /images/photos/data-center.jpg
+      alt: Mavi ışıklarla aydınlatılmış raflarda sıra sıra sunucuların durduğu bir veri merkezi.
+    - title: Yapay Zekâ
+      text: Kişisel veriyi maskeleyen, gerektiğinde insana devreden asistanlar.
+      image: /images/photos/ai.webp
+      alt: Devre kartı üzerinde, üstünde mavi ışıkla AI yazan bir işlemci.
+    - title: Analiz ve Grafikler
+      text: Veriyi doğru tanımlamak ve anlaşılır kılmak.
+
+list:
+  title: Tüm projeler
+  archiveTitle: Arşiv
+  intro: >-
+    Canlı veri ekranlarından mikroservislere, mobil uygulamalardan küçük
+    denemelere kadar yazdığım projeler. Her birinin kodu GitHub'da açık.
+  archiveText: Öğrenirken ve denerken yazdığım daha küçük projeler. Hepsinin kodu GitHub'da.
+
+contact:
+  tagline: Bir sonraki ürünü birlikte konuşalım!
+
+solutions:
+  seo:
+    title: Çözümler
+    description: >-
+      Web, mobil, backend, sistem tasarımı ve DevOps: Uhut Sancar'ın uçtan uca sunduğu yazılım çözümleri ve bunları
+      kullandığı projeler.
+  notice: Her çözümün altında onu kullandığım projeler var; kodları GitHub'da açık!
+  title: Ekrandan sunucuya tek elden çözümler
+  intro: >-
+    Bir ürünün yalnızca bir katmanını değil, tamamını düşünüyorum. Aşağıdaki
+    her başlık, gerçek bir projede kurup test ettiğim işlere dayanıyor.
+  related: Bu çözümü kullanan projeler
+  items:
+    - id: web
+      title: Web Geliştirme
+      summary: >-
+        Sunucu tarafında render edilen, hızlı açılan ve arama motorlarının
+        okuyabildiği web uygulamaları; yönetim panellerinden canlı veri
+        ekranlarına kadar.
+      text: >-
+        Bir web uygulamasını yalnızca ekranlardan ibaret görmüyorum. Verinin
+        nereden geldiği, sayfanın ilk açılışta ne kadar sürede göründüğü,
+        arama motorunun neyi okuduğu ve klavyeyle gezen birinin nerede
+        takıldığı da işin parçası. Diam&Tech'te iki yıl Angular ve React ile
+        müşteri projelerinde, trex'te Nuxt ve Vue ile landing page ve
+        dashboard'larda çalıştım; kendi projelerimde canlı bir borsa
+        terminalinden mikroservis bir mağazaya kadar farklı ölçeklerde
+        arayüzler kurdum.
+      sections:
+        - title: Geleceği Planlamak
+          text: >-
+            İşe kod yazarak değil, her sayfanın hangi veriyle besleneceğini ve
+            hangilerinin sunucuda render edilmesi gerektiğini çıkararak
+            başlıyorum. Arama motorunda bulunması gereken sayfalar SSR ile,
+            oturum isteyen paneller istemcide çalışıyor. Durum yönetimi
+            (Pinia, Redux Toolkit ya da Zustand) ve API sözleşmesi ilk günden
+            belli oluyor.
+        - title: Prototip
+          text: >-
+            İlk sürüm, gerçek veriyle çalışan tıklanabilir bir iskelet.
+            Dashboard projesinde özet kartları, grafikler ve müşteri tablosu
+            Nuxt UI'ın dashboard bileşenleriyle kısa sürede ayağa kalktı;
+            yerleşim tartışması varsayımlar üzerinden değil, ekranın üzerinden
+            yürüdü.
+        - title: Sağlam Bir Altyapı
+          text: >-
+            Bileşenler tekrar kullanılabilir, tipleri TypeScript ile tanımlı.
+            Seanscope'ta fiyat güncellemeleri React state'ine yazılmadan
+            doğrudan grafik serisine gidiyor ve tarayıcıda requestAnimationFrame
+            ile toplanıyor; her fiyat değişimi bütün ekranı yeniden render
+            etmiyor.
+        - title: Son Kullanıcıyla Buluşma
+          text: >-
+            Her ekranı telefonda, tablette ve geniş monitörde ayrı ayrı
+            düşünüyorum. Semantik HTML, klavyeyle gezinme, yeterli kontrast ve
+            anlamlı bir başlık sırası tasarımın parçası. Velora'nın mağazası
+            i18next ile Türkçe ve İngilizce, yönetim paneli MUI ve ECharts ile
+            sunuluyor.
+        - title: Kalite Kontrol
+          text: >-
+            Bileşen mantığını Vitest ile, kullanıcı akışlarını Playwright ile
+            gerçek tarayıcıda test ediyorum. Supbort.io'nun paneli Chrome,
+            WebKit ve Firefox üzerinde 41 Playwright testinden geçiyor; ilk
+            yüklemesi gzip ile 148,2 KB.
+        - title: Kesintisiz Hizmet
+          text: >-
+            Ağır parçalar sayfayı yavaşlatmıyor: Dashboard'daki ECharts
+            grafikleri yalnızca tarayıcıda yükleniyor, SSR çıktısı hafif
+            kalıyor. Bağlantı koptuğunda Seanscope'un grafiği eksik mumları
+            kendisi tamamlıyor; kullanıcı sayfayı yenilemek zorunda kalmıyor.
+      projects: [seanscope, velora, dashboard, skillence]
+      stack: [nuxt, vue, react, angular, typescript, tailwind, pinia, redux, playwright]
+    - id: mobile
+      title: Mobil Uygulama
+      summary: >-
+        React Native ve Expo ile iOS ve Android için tek kod tabanı; web ve
+        backend ile aynı tipleri paylaşan uygulamalar.
+      text: >-
+        Mobil uygulamayı web'in küçültülmüş hâli olarak değil, kendi
+        alışkanlıkları olan ayrı bir ürün olarak ele alıyorum: parmağı takip
+        eden paneller, konum izni, güvenli depolama, zayıf bağlantı. React
+        Native ve Expo ile iOS ve Android'i tek kod tabanından çıkarırken web
+        ve backend ile aynı TypeScript sözleşmelerini paylaşıyorum. MotionMeet
+        ve Ride bu yaklaşımla yazıldı.
+      sections:
+        - title: Geleceği Planlamak
+          text: >-
+            Hangi verinin cihazda güvenle saklanacağı, hangi iznin ne zaman
+            isteneceği ve hangi ekranın sunucuya ne sorduğu baştan planlanıyor.
+            MotionMeet'te web, mobil ve backend aynı Turborepo içinde; route
+            sabitleri ve API tipleri tek yerden geliyor, bir alan değiştiğinde
+            üç taraf da aynı anda haberdar oluyor.
+        - title: Prototip
+          text: >-
+            Expo ile ilk sürüm gerçek cihazda hemen açılıyor. Ride'da
+            sürücüler, yolculuklar ve ödeme niyeti önce Expo Router'ın API
+            route'larıyla uygulamanın içinde yazıldı; ayrı bir sunucu kurmadan
+            akışın tamamı denenebildi.
+        - title: Sağlam Bir Altyapı
+          text: >-
+            Kimlik doğrulama (Clerk), ödeme (Stripe) ve harita (Google Maps)
+            kendi SDK'larıyla ve sunucu tarafı kontrollerle bağlanıyor. Stripe'ta
+            ödeme niyeti sunucuda oluşturuluyor; kart bilgisi uygulamaya hiç
+            uğramadan Stripe'ın kendi sayfasında alınıyor.
+        - title: Son Kullanıcıyla Buluşma
+          text: >-
+            Dokunuş hissi ayrıntılarda saklı. Ride'ın alt paneli
+            @gorhom/bottom-sheet ve Reanimated ile parmağı birebir takip
+            ediyor, adresler Google Places otomatik tamamlamasıyla seçiliyor.
+            MotionMeet Türkçe ve İngilizce, açık ve koyu temayla kullanılıyor.
+        - title: Kalite Kontrol
+          text: >-
+            Paylaşılan tipler sayesinde web ile mobil arasındaki sözleşme
+            kırılmaları derleme sırasında yakalanıyor. MotionMeet'in
+            monoreposunda GitHub Actions üzerindeki kalite kapıları her
+            değişikliği yayından önce kontrol ediyor, k6 senaryoları backend'i
+            yük altında deniyor.
+        - title: Kesintisiz Hizmet
+          text: >-
+            Medya, mobilin en ağır yükü. MotionMeet'te istemciler dosyaları
+            presigned URL ile doğrudan AWS S3'e yüklüyor; API yalnızca dosyanın
+            sahibini, boyutunu ve imzasını doğruluyor. Mesajlar oturuma bağlı
+            socket'lerle anında geliyor, erişim daraldığında önbellekler hemen
+            geçersiz kılınıyor.
+      projects: [motionmeet, uber-clone]
+      stack: [reactnative, expo, typescript, nativewind, zustand, clerk, stripe, googlemaps, turborepo]
+    - id: backend
+      title: Backend ve API
+      summary: >-
+        ASP.NET Core ve Node.js ile REST API'ler, SignalR ve Socket.IO ile anlık
+        iletişim, rol ve izin tabanlı yetkilendirme ve API dışında çalışan
+        arka plan işleri.
+      text: >-
+        Backend'de ilk sorum hep aynı: bu istek iki kez gelirse ne olur? Ağ
+        kopar, kullanıcı düğmeye iki kez basar, bir servis geç cevap verir;
+        iyi bir API bunların hepsinde aynı doğru sonucu vermeli. ASP.NET Core
+        ve Node.js ile yazdığım API'lerde kimlik doğrulamayı, yetkilendirmeyi,
+        anlık mesajlaşmayı ve arka plan işlerini bu soruya göre kuruyorum.
+      sections:
+        - title: Geleceği Planlamak
+          text: >-
+            Önce veri modeli ve sınırlar: hangi tablo neyin tek doğru kaynağı,
+            hangi uç nokta kime açık. Velora'da Identity servisi kullanıcıları,
+            rolleri ve ince taneli izinleri yönetiyor; refresh token'lar her
+            kullanımda yenileniyor. Şema migration'larla sürümleniyor, elle
+            değiştirilmiyor.
+        - title: Prototip
+          text: >-
+            API, Swagger ile belgelenmiş uç noktalarla erkenden ortaya çıkıyor;
+            arayüz tarafı gerçek bir sözleşmeyle çalışmaya hemen başlayabiliyor.
+            ChatApp'te mesaj önce REST ile kaydedilip ardından SignalR ile
+            alıcının bağlantısına gönderildi: basit ama doğru bir ilk sürüm.
+        - title: Sağlam Bir Altyapı
+          text: >-
+            Tekrarlanan isteklere karşı idempotency key, eşzamanlı yazmalara
+            karşı transaction kullanıyorum. Supbort.io'da her mesaj bir istemci
+            kimliğiyle gönderiliyor; aynı kimlikle tekrar gelen mesaj ikinci
+            bir kayıt açmak yerine ilkini döndürüyor ve bir ziyaretçinin
+            mesajları sırayla işleniyor.
+        - title: Son Kullanıcıyla Buluşma
+          text: >-
+            Anlık iletişimde Socket.IO ve SignalR kullanıyorum. Supbort.io'da
+            Redis adapter'ı birden fazla backend sürecinin aynı sohbet
+            odalarını paylaşmasını sağlıyor; Redis'e ulaşılamazsa süreç kendi
+            belleğine geri düşüyor ve sohbet kesilmiyor. Velora'da hatalar her
+            serviste aynı biçimde, RFC 9457 problem cevaplarıyla dönüyor.
+        - title: Kalite Kontrol
+          text: >-
+            Testleri gerçek bağımlılıklarla yazmayı tercih ediyorum.
+            Supbort.io'nun backend entegrasyon paketi 320 testten oluşuyor;
+            Seanscope'un entegrasyon testleri Testcontainers ile gerçek
+            PostgreSQL, Kafka ve Redis üzerinde çalışıyor.
+        - title: Kesintisiz Hizmet
+          text: >-
+            Ağır işler API'yi bekletmiyor. MotionMeet'te worker outbox'ı
+            sürekli boşaltıyor, scheduler her görev için PostgreSQL'de süreli
+            bir kilit alıyor; aynı iş iki süreçte birden çalışmıyor. Sağlık
+            kontrolleri ve korelasyon kimlikleri bir sorunun izini sürmeyi
+            kolaylaştırıyor.
+      projects: [velora, supbort, chatapp]
+      stack: [dotnet, efcore, node, express, signalr, socketio, postgresql, sqlserver, redis]
+    - id: architecture
+      title: Sistem Tasarımı
+      summary: >-
+        Servis sınırları, mesaj kuyrukları ve olay akışları; sistem büyüdükçe
+        parçalar birbirini kırmadan büyür, hata olduğunda veri kaybolmaz.
+      text: >-
+        Sistem tasarımı, bir şey ters gittiğinde ne olacağına önceden karar
+        vermek demek. Bir servis düştüğünde sipariş yarım kalmamalı, aynı olay
+        iki kez işlenmemeli, hiçbir mesaj kaybolmamalı. Velora'da
+        mikroservisler, Seanscope'ta modüler bir monolit, MotionMeet'te tek bir
+        veritabanı etrafında olay akışları kurdum; üçünde de veri, hata anında
+        bile tutarlı kalıyor.
+      sections:
+        - title: Geleceği Planlamak
+          text: >-
+            Her sistem mikroservis gerektirmez. Velora'da Identity, Catalog,
+            Basket ve Order kendi veri depolarıyla ayrı servisler; Seanscope
+            ise her modülün kendi PostgreSQL şeması olan bir modüler monolit,
+            tek binary üç rolde (http, live, background) çalışıyor. Sınırları
+            yükün ve ekibin büyüklüğü belirliyor.
+        - title: Prototip
+          text: >-
+            Olay akışını kodlamadan önce çiziyorum: kim yayınlıyor, kim
+            dinliyor, başarısız olunca ne oluyor. Velora'da sipariş
+            OrderCreated olayıyla başlıyor ve 202 Accepted dönüyor; stok
+            rezervasyonu reddedilirse sipariş ödemeden önce iptal ediliyor,
+            ödeme başarısız olursa rezervasyon geri bırakılıyor.
+        - title: Sağlam Bir Altyapı
+          text: >-
+            Bir değişiklik ve onu duyuran olay aynı transaction içinde
+            yazılıyor (transactional outbox); tüketiciler inbox ile tekrarları
+            eliyor, işlenemeyen mesajlar dead-letter kuyruğuna düşüyor.
+            Velora'da her servis-olay çifti için kalıcı bir RabbitMQ kuyruğu
+            var; Seanscope'ta piyasa verisi Kafka'nın trades, quotes ve bars
+            konularında akıyor.
+        - title: Son Kullanıcıyla Buluşma
+          text: >-
+            İstemciler sistemi tek bir kapıdan görüyor. Velora'da Ocelot API
+            Gateway kimlik ön kontrolü, hız sınırı ve zaman aşımı uyguluyor;
+            servisler birbirini Consul ile buluyor. Kullanıcı arkadaki dört
+            servisi değil, tutarlı tek bir API'yi görüyor.
+        - title: Kalite Kontrol
+          text: >-
+            Mimariyi varsayımla değil testle doğruluyorum. Velora'nın olay
+            matrisinin tamamı bir doğrulama betiğiyle test ediliyor; canlı
+            test eşzamanlı stok yarışını ve broker kesintisinden dönüşü de
+            kapsıyor.
+        - title: Kesintisiz Hizmet
+          text: >-
+            Dağıtık bir sistemde bir isteğin nereye gittiğini görmek şart.
+            Korelasyon kimlikleri ve OpenTelemetry izleri bir siparişi
+            gateway'den veritabanına kadar takip ediyor; Seanscope'un kurtarma
+            durumu Redis'te AOF ile kalıcı tutuluyor.
+      projects: [velora, seanscope, motionmeet]
+      stack: [rabbitmq, kafka, ocelot, consul, redis, postgresql, docker, opentelemetry]
+    - id: devops
+      title: Bulut ve DevOps
+      summary: >-
+        Docker ile yerelde, Helm ile Kubernetes üzerinde; her değişikliği
+        yayından önce kontrol eden kalite kapıları ve yayından sonra sistemi
+        izleyen metrikler.
+      text: >-
+        Kod, ancak güvenle yayına alınabildiğinde değer üretiyor. Projelerimi
+        baştan konteyner içinde çalışacak şekilde kuruyorum: Docker Compose ile
+        tek komutla yerelde, Helm ile Kubernetes üzerinde. Her değişiklik
+        yayından önce otomatik kontrollerden geçiyor, yayından sonra da
+        metrikler ve izlerle gözlemleniyor.
+      sections:
+        - title: Geleceği Planlamak
+          text: >-
+            Ortamlar arasındaki farkı en baştan küçük tutuyorum: geliştirme,
+            test ve yayın aynı konteyner imajlarıyla çalışıyor, yapılandırma
+            ortam değişkenlerinden geliyor. Velora'da Docker Compose, Helm ve
+            Docker Desktop Kubernetes için ayrı doğrulama betikleri var.
+        - title: Prototip
+          text: >-
+            Yeni bir uygulamanın ilk günü Dockerfile'ıyla başlıyor. Skillence
+            React Router 7 ile sunucuda render ediliyor ve tek bir Dockerfile
+            ile paketleniyor; aynı imaj yerelde ve sunucuda aynı şekilde
+            çalışıyor.
+        - title: Sağlam Bir Altyapı
+          text: >-
+            Kubernetes üzerinde servisler Helm chart'larıyla tanımlanıyor,
+            sağlık kontrolleri hazır olmayan bir sürecin trafik almasını
+            engelliyor. Supbort.io'da dosyalar AWS S3'te (R2 ve MinIO uyumlu),
+            Velora'da mesaj taşıyıcısı RabbitMQ ile Azure Service Bus arasında
+            seçilebiliyor.
+        - title: Son Kullanıcıyla Buluşma
+          text: >-
+            Kullanıcı altyapıyı fark etmemeli. Supbort.io'nun sohbet balonu
+            gzip ile 25,6 KB ve derleme sırasında 35 KB'lık bir bütçeyle
+            kontrol ediliyor; bir değişiklik balonu şişirirse yayına çıkmadan
+            fark ediliyor.
+        - title: Kalite Kontrol
+          text: >-
+            GitHub Actions'taki kalite kapıları her değişikliği birleşmeden
+            önce kontrol ediyor. MotionMeet ve Seanscope için k6 yük
+            senaryoları yazıldı; sistemin yük altındaki davranışı tahminle
+            değil ölçümle biliniyor.
+        - title: Kesintisiz Hizmet
+          text: >-
+            Yayından sonra da izlemeye devam ediyorum. Seanscope'ta
+            OpenTelemetry, Prometheus, Jaeger ve Grafana ile uçtan uca izleme
+            var; MotionMeet metriklerini prom-client ile yayınlıyor ve içe
+            aktarılabilir bir Grafana paneliyle geliyor.
+      projects: [velora, seanscope, motionmeet]
+      stack: [docker, kubernetes, helm, githubactions, aws, azure, opentelemetry, prometheus, grafana, k6]

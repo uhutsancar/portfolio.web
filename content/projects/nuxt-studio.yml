@@ -1,0 +1,29 @@
+slug: nuxt-studio
+order: 28
+featured: false
+name: Nuxt Studio Site
+year: '2026'
+repo: https://github.com/uhutsancar/NuxtStudio.web
+icon: i-lucide-pen-tool
+visual: 'screen:cms'
+visualAlt:
+  tr: "İçeriği Markdown ve YAML'da tutup Nuxt Studio ile tarayıcıdan düzenlenen bir Nuxt Content sitesi."
+  en: A Nuxt Content site that keeps its copy in Markdown and YAML and is edited in the browser with Nuxt Studio.
+category:
+  tr: İçerik yönetimi
+  en: Content management
+summary:
+  tr: "İçeriği Markdown ve YAML'da tutup Nuxt Studio ile tarayıcıdan düzenlenen bir Nuxt Content sitesi."
+  en: A Nuxt Content site that keeps its copy in Markdown and YAML and is edited in the browser with Nuxt Studio.
+intro:
+  tr: "İçeriği Markdown ve YAML'da tutup Nuxt Studio ile tarayıcıdan düzenlenen bir Nuxt Content sitesi."
+  en: A Nuxt Content site that keeps its copy in Markdown and YAML and is edited in the browser with Nuxt Studio.
+stack:
+  - nuxt
+  - vue
+  - nuxtui
+  - typescript
+sections: []
+highlights:
+  tr: []
+  en: []

@@ -1,0 +1,101 @@
+seo:
+  title: Uhut Sancar | Full Stack Developer
+  description: >-
+    Bursa'da yaşayan full stack geliştirici. .NET, Node.js, React, Vue ve
+    Angular ile gerçek zamanlı ve ölçeklenebilir web ürünleri geliştiriyorum.
+
+hero:
+  statement: Uçtan Uca Geliştirilen Hızlı, Ölçeklenebilir ve Gerçek Zamanlı Yazılımlar
+  intro: >-
+    Her ürünün ihtiyacı farklı. Önce problemi anlıyorum, sonra arayüzünden
+    altyapısına kadar ona uygun çözümü kuruyorum.
+  cta:
+    label: Keşfet
+    to: /discover
+
+features:
+  items:
+    - icon: i-lucide-monitor-smartphone
+      label: Kullanıcıların ve ekiplerin rahatça kullandığı arayüzler
+    - icon: i-lucide-gauge
+      label: Yük altında hızlı ve güvenli çalışan backend servisleri
+    - icon: i-lucide-radio-tower
+      label: Veriyi anlık taşıyan gerçek zamanlı sistemler
+    - icon: i-lucide-boxes
+      label: Büyüdükçe dağılmayan mikroservis ve modüler mimariler
+  cta:
+    label: Projeler
+    to: /projects
+
+work:
+  title: Seçili projeler
+  description: >-
+    Canlı borsa terminalinden mikroservis e-ticarete kadar, arayüzünden
+    veritabanına kadar uçtan uca geliştirdiğim ürünler.
+  cta:
+    label: Tüm projeler
+    to: /projects
+
+faq:
+  title: Sık Sorulan Sorular
+  items:
+    - question: Neden benimle çalışmalısınız?
+      answer: >-
+        Bir özelliği yalnızca arayüz olarak değil; API'si, veri modeli,
+        kuyruğu ve izlenmesiyle birlikte düşünüyorum. Kendi projelerimde
+        Kafka'dan SignalR'a canlı fiyat akışı, outbox ile güvenilir mesajlaşma
+        ve 25 KB'lık bir sohbet widget'ı gibi problemleri baştan sona çözdüm.
+        Bu alışkanlığı ekibe de taşıyorum.
+    - question: Hangi teknolojilerle çalışıyorsunuz?
+      answer: >-
+        Backend'de C#, ASP.NET Core, EF Core, Node.js ve Express. Arayüzde
+        React, Vue, Nuxt ve Angular; mobilde React Native ve Expo. Veri
+        tarafında PostgreSQL, SQL Server, Redis ve MongoDB; mesajlaşmada Kafka
+        ve RabbitMQ. Altyapıda Docker, Kubernetes, GitHub Actions, AWS S3 ve
+        Azure Service Bus.
+    - question: Daha önce nerelerde çalıştınız?
+      answer: >-
+        Diam&Tech'te iki yıl part-time Front-End Developer olarak Angular ve
+        React ile müşteri uygulamaları geliştirdim, farklı saat dilimlerindeki
+        ekiplerle code review süreçlerine katıldım. trex'te full-time stajyer
+        olarak Nuxt, Vue, TypeScript ve Pinia ile landing page ve dashboard
+        uygulamaları geliştirdim.
+    - question: Kod kalitesi ve performans için neye dikkat ediyorsunuz?
+      answer: >-
+        Ölçmeden iyileştirme yapmıyorum. Widget'lar için boyut bütçesi,
+        backend için yük testleri (k6) ve izleme (OpenTelemetry, Prometheus)
+        kuruyorum. Kodda sorumlulukların net olmasına, tiplerin doğru
+        tanımlanmasına ve testlerin gerçek altyapıyla (Testcontainers,
+        Playwright) çalışmasına önem veriyorum.
+    - question: Yeni bir pozisyona açık mısınız?
+      answer: >-
+        Evet. Full stack veya frontend ağırlıklı pozisyonlar için Bursa'da
+        ofisten, hibrit ya da uzaktan çalışabilirim. İngilizce seviyem B2.
+        En hızlı dönüş için iletişim formunu ya da sancaruhut@gmail.com
+        adresini kullanabilirsiniz.
+
+idea:
+  title: Bir Fikriniz mi Var?
+  description: Gelin onu birlikte çalışan bir ürüne dönüştürelim.
+  cta:
+    label: İletişime geç
+    to: /contact
+
+principles:
+  - title: Yaklaşım
+    text: >-
+      Bir ürünü sadece görünen yüzüyle değil, yük altındaki davranışı,
+      hataları ve bakım maliyetiyle birlikte tasarlıyorum.
+    link:
+      label: Hakkımda daha fazlası
+      to: /about
+  - title: Hedef
+    text: >-
+      Arayüzden veritabanına kadar bir ürünü sahiplenen ve büyük kullanıcı
+      sayılarına hizmet veren ekiplerde çalışmak.
+    link:
+      label: Projelerime göz atın
+      to: /projects
+
+contact:
+  tagline: Size en uygun çözümü birlikte bulalım!

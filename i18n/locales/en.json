@@ -1,0 +1,185 @@
+{
+  "site": {
+    "role": "Full Stack Developer",
+    "titleTemplate": "%s | Uhut Sancar",
+    "defaultTitle": "Uhut Sancar | Full Stack Developer",
+    "slogan": "Think Beyond, Build Better",
+    "sloganWords": [
+      "Think Beyond",
+      "Build Better"
+    ]
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "discover": "Discover",
+    "solutions": "Solutions",
+    "projects": "Projects",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "logo": "Uhut Sancar home"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Türkçe",
+    "switchAria": "Türkçe'ye geç",
+    "prompt": "Would you like to continue in the language you chose before?",
+    "yes": "Yes",
+    "dismiss": "Close and stay in this language"
+  },
+  "footer": {
+    "explore": "Explore",
+    "work": "Work",
+    "social": "Social",
+    "allProjects": "All projects",
+    "email": "Email",
+    "rights": "Uhut Sancar",
+    "breadcrumb": "You are here"
+  },
+  "quick": {
+    "title": "Quick Contact.",
+    "name": "Your name",
+    "email": "Email",
+    "message": "A short message",
+    "submit": "Get in touch",
+    "sending": "Sending",
+    "consent": "I agree that these details are used only to reply to me.",
+    "more": "Want to tell me more?",
+    "moreLink": "Full contact form",
+    "subject": "Quick contact"
+  },
+  "form": {
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Enter a valid email address.",
+      "message": "Your message needs at least 10 characters.",
+      "consent": "Tick the consent box to continue."
+    },
+    "success": "Your message arrived. I will get back to you soon.",
+    "failure": "The message could not be sent. Try again in a moment, or write to {email} directly."
+  },
+  "contact": {
+    "seoTitle": "Contact",
+    "seoDescription": "Get in touch with Uhut Sancar about full stack and frontend roles, freelance projects and collaborations.",
+    "title": "Contact",
+    "description": "Write about a role, a project or an idea for working together. I read and answer every message myself.",
+    "locations": [
+      {
+        "flag": "tr",
+        "name": "Türkiye",
+        "lines": [
+          "Bursa",
+          "On site, hybrid or remote"
+        ]
+      },
+      {
+        "flag": "globe",
+        "name": "Global",
+        "lines": [
+          "Open to remote work",
+          "UTC+3, overlaps European hours"
+        ]
+      }
+    ],
+    "social": "You can also reach me on social media.",
+    "formTitle": "Let's start!",
+    "formText": "Tell me briefly what you would like to work on. If you would rather skip the form, send an",
+    "formTextLink": "email",
+    "formTextEnd": "directly.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "company": "Company or team",
+      "companyHint": "Optional",
+      "topic": "What are you writing about?",
+      "message": "Your message",
+      "messagePlaceholder": "Describe the role, project or idea in a few sentences."
+    },
+    "topics": {
+      "job": "Full-time role",
+      "freelance": "Freelance project",
+      "collab": "Collaboration",
+      "other": "Something else"
+    },
+    "submit": "Send message"
+  },
+  "projects": {
+    "back": "Back to projects",
+    "overview": "This is an overview. The full source is on GitHub.",
+    "stackTitle": "Tech Stack",
+    "stackCaption": "Every product is different, so the stack follows the problem.",
+    "architecture": "Architecture",
+    "architectureCaption": "A simplified view of how data moves.",
+    "highlights": "Highlights",
+    "source": "Source code",
+    "openRepo": "Open on GitHub",
+    "next": "Next project",
+    "featured": "Selected work",
+    "year": "Year",
+    "category": "Field",
+    "stack": "Stack",
+    "repo": "Repository",
+    "detail": "View project",
+    "contactTagline": "Thinking of a similar product? Let's talk!",
+    "posts": "Posts from this project",
+    "live": "Live version",
+    "meta": "Project details"
+  },
+  "blog": {
+    "seoTitle": "Blog",
+    "seoDescription": "Engineering notes on real-time systems, microservices, data modelling and frontend performance.",
+    "title": "Blog",
+    "description": "Problems I ran into while building my projects, and how I solved them. Every post comes from a real decision in a real repository.",
+    "minRead": "{n} min read",
+    "all": "All posts",
+    "back": "Blog",
+    "previous": "Previous post",
+    "next": "Next post",
+    "project": "Related project",
+    "latest": "Latest post",
+    "read": "Read the post",
+    "empty": "No posts in this language yet."
+  },
+  "credits": {
+    "seoTitle": "Image credits",
+    "seoDescription": "Authors and licences of the photographs used on this site.",
+    "title": "Image credits",
+    "description": "The photographs on this site come from Wikimedia Commons under open licences or in the public domain. Project screenshots are from my own repositories.",
+    "author": "Photo",
+    "license": "Licence",
+    "source": "Source"
+  },
+  "error": {
+    "notFound": "This page isn't here.",
+    "notFoundText": "The link may be old, or the page may have moved.",
+    "generic": "Something went wrong.",
+    "genericText": "Try reloading the page. If it keeps happening, write to me.",
+    "home": "Home"
+  },
+  "home": {
+    "work": "Projects",
+    "scroll": "Scroll down"
+  },
+  "about": {
+    "experience": "Experience",
+    "present": "Ongoing",
+    "toolbox": "Toolbox",
+    "toolboxCaption": "What I use every day, and what I have taken end to end in my projects.",
+    "visit": "Open the site"
+  },
+  "tech": {
+    "previous": "Previous technologies",
+    "next": "Next technologies"
+  },
+  "solutions": {
+    "back": "Back to solutions",
+    "overview": "This is an overview; write to me about what you need!",
+    "stackTitle": "Technologies",
+    "stackCaption": "Every product is different, so I choose the technology for the problem, not out of habit!",
+    "more": "Other solutions"
+  }
+}

@@ -1,0 +1,28 @@
+slug: angular-19-auth
+order: 24
+featured: false
+name: Angular Auth
+year: '2025'
+repo: https://github.com/uhutsancar/angular-19-auth
+icon: i-lucide-key-round
+visual: 'screen:auth'
+visualAlt:
+  tr: "Angular 19'da token tabanlı giriş, route guard'ları ve HTTP interceptor'ları üzerine bir çalışma."
+  en: 'A study of token-based sign-in, route guards and HTTP interceptors in Angular 19.'
+category:
+  tr: Kimlik doğrulama
+  en: Authentication
+summary:
+  tr: "Angular 19'da token tabanlı giriş, route guard'ları ve HTTP interceptor'ları üzerine bir çalışma."
+  en: 'A study of token-based sign-in, route guards and HTTP interceptors in Angular 19.'
+intro:
+  tr: "Angular 19'da token tabanlı giriş, route guard'ları ve HTTP interceptor'ları üzerine bir çalışma."
+  en: 'A study of token-based sign-in, route guards and HTTP interceptors in Angular 19.'
+stack:
+  - angular
+  - rxjs
+  - typescript
+sections: []
+highlights:
+  tr: []
+  en: []

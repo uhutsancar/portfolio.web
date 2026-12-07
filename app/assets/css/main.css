@@ -3,39 +3,372 @@
 
 @source "../../../content/**/*";
 
+/*
+ * Visual world: a black-and-white stage lit by one spectrum of light —
+ * magenta, lime and cyan, the colours a prism throws. Black carries the
+ * dramatic moments (hero, story, footer), white carries reading (FAQ,
+ * articles, project notes), and light gray gradients carry products.
+ */
 @theme {
-  --font-sans: 'Outfit', sans-serif;
+  /* The reference is set in SF Pro Display. Its licence does not allow
+     serving it from a website, so it is used where the device already has
+     it (Apple's system font, or an installed copy) and Inter, which is
+     close in proportion, everywhere else. */
+  --font-sans: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #000;
+  --color-coal: #0a0a0b;
+  --color-graphite: #1b1b1d;
+  --color-iron: #2c2c2f;
+  --color-slate: #5b5b60;
+  --color-fog: #9a9aa0;
+  --color-mist: #d4d4d8;
+  --color-smoke: #efefef;
+  --color-paper: #fff;
+
+  --color-magenta: #ff1688;
+  --color-lime: #8cf21a;
+  --color-cyan: #16c6f4;
+  --color-violet: #5a2fd6;
+  --color-signal: #17923a;
+  --color-amber: #d9820b;
+  --color-link: #1f5fe0;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --container-site: 75rem;
+  --container-text: 42rem;
 }
-
-
 
 :root {
-  --ui-container: var(--container-4xl);
+  --header-h: 2.75rem;
+  --bar-h: 0px;
+  /* Everything fixed at the top: the header, plus the language bar while it
+     is open. Content and sticky stages start under it, in both states. */
+  --chrome-h: calc(var(--header-h) + var(--bar-h));
+  --ui-radius: 0.375rem;
 
-  ::selection {
-    color: #282a30;
-    background-color: #050101;
+  color-scheme: dark;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-feature-settings: 'cv11', 'ss01';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: #3b3b40 var(--color-ink);
+  scrollbar-width: thin;
+}
+
+html {
+  scroll-padding-top: calc(var(--chrome-h) + 1rem);
+}
+
+/* The reference is set for wide screens: type, spacing and the header grow
+   with the viewport, so nothing reads small on a large display. */
+
+
+body {
+  min-height: 100dvh;
+  caret-color: var(--color-magenta);
+  overflow-x: clip;
+}
+
+::selection {
+  color: var(--color-paper);
+  background-color: var(--color-magenta);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+  background: #3b3b40;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5b5b60;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Light surfaces flip the native widgets back to light. */
+.surface-light {
+  color-scheme: light;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+.surface-light ::selection {
+  color: var(--color-paper);
+  background-color: var(--color-ink);
+}
+
+.surface-light :focus-visible {
+  outline-color: var(--color-link);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The reference's coloured hairline: crimson, olive and green on the left,
+   a dark gap, then indigo and purple on the right. It closes the language
+   bar and opens the footer. */
+.hairline {
+  background: linear-gradient(90deg, #8f1d3c 0%, #a3203f 6%, #9d8f36 24%, #a8a33a 32%, #4f9a5c 46%, #2f3a33 56%, #2c2a3a 60%, #3a28a0 70%, #4b1fa8 82%, #5a148f 92%, #3c3148 100%);
+}
+
+/* Layout -------------------------------------------------------------- */
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
   }
 }
 
-.dark {
-  ::selection {
-    color: #ffffff;
-    background-color: #474747;
-  }
+.measure {
+  max-width: 68ch;
 }
 
-.page-enter-active,
+/* Gradient type is the brief's own move (the spectrum headline). */
+.spectrum-text {
+  background: linear-gradient(90deg, #ff1688 0%, #b040e8 30%, #2f6bff 58%, #15b5d8 78%, #5ccf2a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Links in reading surfaces: blue, with an offset underline that grows. */
+.text-link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Page transition: the reference cuts almost instantly; a short fade keeps
+   that pace without a hard flash. */
+.page-enter-active {
+  transition: opacity 280ms var(--ease-out-quart);
+}
+
 .page-leave-active {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 140ms ease-in;
 }
 
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(-16px);
-}
-
+.page-enter-from,
 .page-leave-to {
   opacity: 0;
-  transform: translateY(16px);
+}
+
+/* Scroll-linked reveal -------------------------------------------------
+ * Elements are visible by default. Where the browser supports view
+ * timelines the entrance is tied to scroll position, like the reference;
+ * elsewhere nothing is ever hidden waiting for script. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+  }
+}
+
+@keyframes reveal-blur {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(0.97);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise both var(--ease-out-quart);
+      animation-timeline: view();
+      animation-range: entry 5% entry 85%;
+    }
+
+    .reveal-blur {
+      animation: reveal-blur both var(--ease-out-quart);
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+/* Long-form article typography ------------------------------------------ */
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #26262a;
+}
+
+.prose-article > * + * {
+  margin-top: 1.15em;
+}
+
+/* Section headings in the reference's spectrum: magenta through violet and
+   blue to cyan, like its "process" headline. */
+.prose-article h2 {
+  width: fit-content;
+  margin-top: 2.4em;
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: transparent;
+  background: linear-gradient(90deg, #e0157a 0%, #9b3fb0 35%, #5a63e0 68%, #18a8e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-wrap: balance;
+}
+
+.prose-article h3 {
+  margin-top: 2em;
+  font-size: 1.3125rem;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+.prose-article h2 + *,
+.prose-article h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose-article a {
+  color: var(--color-ink);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: rgb(224 21 122 / 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+.prose-article a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Nuxt Content links every heading to itself; those links read as the
+   heading, not as links. */
+.prose-article :is(h2, h3, h4) a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.prose-article strong {
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.25em;
+}
+
+.prose-article ul {
+  list-style: disc;
+}
+
+.prose-article ol {
+  list-style: decimal;
+}
+
+.prose-article li + li {
+  margin-top: 0.4em;
+}
+
+.prose-article li::marker {
+  color: var(--color-slate);
+}
+
+.prose-article blockquote {
+  padding: 0.25em 0 0.25em 1.1em;
+  border-left: 1px solid var(--color-ink);
+  color: #3d3d42;
+  font-style: italic;
+}
+
+.prose-article :not(pre) > code {
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background: #f0f0f2;
+  font-size: 0.875em;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  color: #111;
+}
+
+.prose-article pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: 10px;
+  background: #0b0b0d;
+  color: #e7e7ea;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.55);
+}
+
+.prose-article pre code {
+  font-family: inherit;
+}
+
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-article th,
+.prose-article td {
+  padding: 0.6em 0.75em;
+  border-bottom: 1px solid #e4e4e7;
+  text-align: left;
+}
+
+.prose-article th {
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }

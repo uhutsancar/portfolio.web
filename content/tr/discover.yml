@@ -1,0 +1,68 @@
+seo:
+  title: Keşfet
+  description: >-
+    Bir fikrin ürüne dönüşme yolculuğu: arayüzden altyapıya kadar nasıl
+    çalıştığım, neleri önemsediğim ve hangi alanlarda ürün geliştirdiğim.
+
+title: Her şey bir fikirle başlar!
+start: Başla
+
+develop:
+  word: Geliştir
+  text: >-
+    Bugüne kadar canlı borsa terminalinden mikroservis e-ticarete, gömülebilir
+    canlı destek ürününden antrenman sosyal ağına kadar uçtan uca ürünler
+    geliştirdim. Her birinde yalnızca ekranı değil; veriyi, kuyruğu, testleri
+    ve kurulumu da birlikte tasarladım. Aklınızda bir fikir varsa çekinmeden
+    yazın; fikirler, hayata geçirilene kadar hayal gücünün ürünüdür.
+
+craft:
+  lead: Arayüzler ve altyapılar.
+  text: Her çözümü ölçerek, test ederek ve belgeleyerek geliştiriyorum!
+
+partner:
+  label: Ekip
+  text: >-
+    Bir ekibe katıldığımda yalnızca görevi değil, ürünün kendisini
+    sahipleniyorum.
+  links:
+    - label: Ürünün tamamını görün
+      to: /projects
+    - label: Kararların arkasını okuyun
+      to: /blog
+
+spotlight: >-
+  Bir fikir, ancak onu taşıyacak sağlam bir yazılımla ürüne dönüşür. O
+  yazılımı arayüzünden altyapısına kadar birlikte kuralım!
+
+care:
+  - label: Güvenlik
+    visual: security
+    text: >-
+      Güvenlik ve gizlilik baştan tasarlanır. İmzalı token'lar, her okumada
+      yetki kontrolü ve maskelenen kişisel veri.
+  - label: Gözlemlenebilirlik
+    visual: observability
+    text: >-
+      Ölçülmeyen şey iyileştirilemez. Metrikler, iz kayıtları ve sağlık
+      kontrolleriyle izlenen servisler.
+
+sequenceLead: Neler yapabileceğime bir göz atın!
+
+sequence:
+  - title: Uçtan Uca Ürün Geliştirme
+  - title: Gerçek Zamanlı Sistemler
+  - title: Mikroservis ve Olay Odaklı Mimari
+  - title: Arayüz Geliştirme ve Kullanıcı Deneyimi
+  - title: Mobil Uygulamalar
+  - title: Bulut, Konteyner ve CI/CD
+  - title: Ve Dahası
+
+closing:
+  title: Çünkü iyi yazılım göründüğünden fazlasıdır!
+  cta:
+    label: Projeler
+    to: /projects
+
+contact:
+  tagline: Fikrinizi birlikte çalışan bir ürüne dönüştürelim!

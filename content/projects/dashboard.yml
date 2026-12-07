@@ -1,0 +1,76 @@
+slug: dashboard
+order: 5
+featured: true
+name: Dashboard
+year: '2026'
+repo: https://github.com/uhutsancar/dashboard_web.app
+icon: i-lucide-layout-dashboard
+visual: 'screen:dashboard'
+visualAlt:
+  tr: 'Satış özetleri, gelir grafiği ve son müşteriler tablosuyla bir yönetim paneli ekranı.'
+  en: 'An admin dashboard screen with sales summaries, a revenue chart and a recent customers table.'
+category:
+  tr: Yönetim paneli
+  en: Admin dashboard
+summary:
+  tr: Nuxt UI'ın dashboard bileşenleriyle kurulan; satış istatistikleri, grafikler, müşteri tablosu ve gelen kutusu içeren yönetim paneli.
+  en: An admin dashboard built on Nuxt UI's dashboard components, with sales stats, charts, a customer table and an inbox.
+intro:
+  tr: >-
+    Bir yönetim panelinin temel ekranlarını Nuxt 4 ve Nuxt UI ile kurduğum
+    proje: özet istatistikler, dönem seçilebilen grafikler, gösterge
+    (gauge) kartları, filtrelenebilir müşteri tablosu ve e-posta tarzı bir
+    gelen kutusu. Veri DummyJSON'dan sunucu tarafında çekiliyor.
+  en: >-
+    A project where I built the core screens of an admin dashboard with
+    Nuxt 4 and Nuxt UI: summary stats, charts with selectable periods, gauge
+    cards, a filterable customer table and a mail-style inbox. Data is
+    fetched from DummyJSON on the server.
+stack:
+  - nuxt
+  - vue
+  - nuxtui
+  - pinia
+  - echarts
+  - typescript
+  - tailwind
+sections:
+  - title:
+      tr: Sunucuda toplanan veri
+      en: Data gathered on the server
+    body:
+      tr: >-
+        Sepetler ve kullanıcı sayısı tek bir useAsyncData çağrısında paralel
+        isteklerle çekiliyor ve özet kartlarına dönüştürülüyor. Yenile düğmesi
+        aynı veriyi sayfayı yeniden yüklemeden tazeliyor; yüklenme ve hata
+        durumları her kartta ayrı gösteriliyor.
+      en: >-
+        Carts and the user count are fetched with parallel requests in one
+        useAsyncData call and turned into summary cards. The refresh button
+        updates the same data without reloading the page, and loading and
+        error states are shown per card.
+  - title:
+      tr: İstemcide çizilen grafikler
+      en: Charts drawn on the client
+    body:
+      tr: >-
+        ECharts grafikleri ve gauge'lar .client bileşenleri olarak yalnızca
+        tarayıcıda yükleniyor, böylece SSR çıktısı hafif kalıyor. Dönem
+        seçimi (günlük, haftalık, aylık) ve tarih seçici @internationalized/date
+        ile yerel saat dilimine göre çalışıyor.
+      en: >-
+        ECharts charts and gauges load only in the browser as .client
+        components, which keeps the server-rendered output light. Period
+        selection (daily, weekly, monthly) and the date picker use
+        @internationalized/date in the local time zone.
+highlights:
+  tr:
+    - Daraltılabilir kenar çubuğu ve Nuxt UI dashboard yerleşimi.
+    - Sıralama ve filtreleme yapılan müşteri tablosu.
+    - Okunmamış durumu olan liste ve okuma paneliyle gelen kutusu.
+    - Pinia ile paylaşılan durum, TypeScript ile tiplenmiş veri.
+  en:
+    - A collapsible sidebar and Nuxt UI's dashboard layout.
+    - A customer table with sorting and filtering.
+    - An inbox with an unread state, a list and a reading pane.
+    - Shared state in Pinia and typed data in TypeScript.

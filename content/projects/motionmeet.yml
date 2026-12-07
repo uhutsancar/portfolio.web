@@ -1,17 +1,188 @@
-title: MotionMeet — sporcuları buluşturan sosyal platform
-description: >-
-  Sporcuların birbirini bulup etkinlik paylaşabildiği full-stack sosyal medya
-  uygulaması. İstemci tarafında React ve Redux Toolkit ile state yönetimi,
-  sunucu tarafında Express ve Mongoose ile REST API geliştirdim. Clerk ile
-  kimlik doğrulama, ImageKit ile medya yönetimi, Inngest ile arka plan işleri
-  ve Nodemailer ile e-posta bildirimleri kullandım.
-image: /images/motionmeet.webp
-url: https://github.com/uhutsancar/motionmeet.app
-tags:
-  - React
-  - Redux Toolkit
-  - Node.js
-  - Express
-  - MongoDB
-  - Tailwind CSS
-date: 2025-12-15
+slug: motionmeet
+order: 4
+featured: true
+name: MotionMeet
+year: '2026'
+repo: https://github.com/uhutsancar/motionmeet.app_monorepo
+icon: i-lucide-dumbbell
+visual: motionmeet
+visualAlt:
+  tr: MotionMeet mobil akışı; Muybridge'in koşucu fotoğraflarıyla paylaşılmış bir antrenman gönderisi.
+  en: The MotionMeet mobile feed, with a shared workout post illustrated by Muybridge's running photographs.
+category:
+  tr: Web ve mobil sosyal ağ
+  en: Web and mobile social network
+summary:
+  tr: Antrenman yapanlar için sosyal ağ; antrenman kaydı, ilerleme takibi, hikâyeler ve gerçek zamanlı mesajlaşma.
+  en: A social network for people who train, with workout logs, progress tracking, stories and real-time messaging.
+intro:
+  tr: >-
+    MotionMeet; antrenmanları kaydetmek, rutin kurmak, ilerlemeyi takip etmek
+    ve bunları birlikte antrenman yapılan insanlarla paylaşmak için bir sosyal
+    ağ. Express ve PostgreSQL backend'i, React web uygulaması ve React Native
+    (Expo) mobil uygulaması tek bir sözleşme paketini paylaşan bir TypeScript
+    monorepo'sunda duruyor.
+  en: >-
+    MotionMeet is a social network for logging workouts, building routines,
+    tracking progress and sharing it all with the people you train with. An
+    Express and PostgreSQL backend, a React web app and a React Native (Expo)
+    mobile app live in one TypeScript monorepo and share one contract
+    package.
+stack:
+  - node
+  - express
+  - socketio
+  - typescript
+  - postgresql
+  - redis
+  - rabbitmq
+  - aws
+  - react
+  - reactnative
+  - expo
+  - mui
+  - redux
+  - i18next
+  - ffmpeg
+  - nginx
+  - docker
+  - turborepo
+  - pnpm
+  - githubactions
+  - k6
+sections:
+  - title:
+      tr: Antrenman ve sosyal taraf
+      en: Training and the social side
+    body:
+      tr: >-
+        Set, tekrar ve ağırlıkla antrenman kaydı; rutinler ve klasörler; kas
+        grubu ve ekipman bilgisiyle egzersiz kütüphanesi; kişisel rekorlar ve
+        vücut ölçüleri. Sosyal tarafta fotoğraf, video veya antrenman eklenen
+        gönderiler, 24 saatlik hikâyeler, takip istekleri ve gizli hesaplar,
+        yazıyor göstergesi ve okundu bilgisiyle gerçek zamanlı mesajlar var.
+      en: >-
+        Workout logs with sets, reps and weight; routines and folders; an
+        exercise library with muscle groups and equipment; personal records
+        and body measurements. On the social side there are posts with photos,
+        video or an attached workout, 24-hour stories, follow requests and
+        private accounts, and real-time messages with typing indicators and
+        read receipts.
+  - title:
+      tr: Tek doğru kaynak, transactional outbox
+      en: One source of truth, a transactional outbox
+    body:
+      tr: >-
+        PostgreSQL tek doğru kaynak. Bir değişiklik ve onu duyuran olay aynı
+        transaction içinde yazılıyor; olaylar sonra süreç içinde ya da
+        publisher confirm'li RabbitMQ üzerinden teslim ediliyor ve her tüketici
+        idempotent. Arka plan işleri API dışında çalışıyor: worker outbox'ı
+        sürekli boşaltıyor, scheduler her görev için PostgreSQL'de süreli bir
+        kilit (lease) alıyor; böylece aynı iş iki süreçte birden çalışmıyor.
+      en: >-
+        PostgreSQL is the source of truth. A change and the event announcing
+        it are written in one transaction; events are delivered afterwards,
+        in process or through RabbitMQ with publisher confirms, and every
+        consumer is idempotent. Background work runs outside the API: the
+        worker drains the outbox continuously and the scheduler takes a
+        time-limited lease in PostgreSQL for each task, so no job runs in two
+        processes at once.
+  - title:
+      tr: Doğrudan nesne depolamaya yükleme
+      en: Uploads straight to object storage
+    body:
+      tr: >-
+        İstemciler medyayı presigned URL ile doğrudan AWS S3'e yüklüyor. API
+        dosyayı eklemeden önce sahibini, boyutunu, kayıtlı tipini ve dosyanın
+        kendi imzasını doğruluyor; medya worker'ı görsel ve video
+        metadatasını sonradan ekliyor. Dönüştürülmüş medya ImageKit üzerinden
+        sunuluyor.
+      en: >-
+        Clients upload media straight to AWS S3 with presigned URLs. Before
+        attaching a file, the API verifies its owner, size, stored type and
+        the file's own signature; a media worker adds image and video
+        metadata later. Transformed media is delivered through ImageKit.
+  - title:
+      tr: Her okumada gizlilik
+      en: Privacy on every read
+    body:
+      tr: >-
+        Erişim daraldığında önbellekler geçersiz kılınıyor, socket'ler oturuma
+        bağlanıyor ve otomatik bir yetki taraması her kaynak tipini kontrol
+        ediyor. Yakındaki sporcular mesafe aralığıyla gösteriliyor; tam
+        koordinat hiçbir zaman dönmüyor.
+      en: >-
+        Caches are invalidated when access narrows, sockets are bound to their
+        login session, and an automated authorization sweep checks every
+        resource type. Nearby athletes are shown by distance band; exact
+        coordinates are never returned.
+highlights:
+  tr:
+    - Web, mobil ve backend arasında paylaşılan TypeScript sözleşmeleri ve route sabitleri.
+    - Sunucuda PNG olarak üretilen, paylaşılabilir antrenman kartları.
+    - Kysely ile tip güvenli SQL; prom-client ile metrikler ve içe aktarılabilir Grafana paneli.
+    - pnpm ve Turborepo ile monorepo; GitHub Actions'ta kalite kapıları, k6 yük testleri.
+    - Türkçe ve İngilizce, açık ve koyu tema; veri dışa aktarma ve kalıcı hesap silme.
+  en:
+    - TypeScript contracts and route constants shared by web, mobile and backend.
+    - Shareable workout cards rendered on the server as PNG.
+    - Type-safe SQL with Kysely; metrics with prom-client and an importable Grafana dashboard.
+    - A pnpm and Turborepo monorepo with quality gates on GitHub Actions and k6 load tests.
+    - Turkish and English, light and dark themes; data export and permanent account deletion.
+diagram:
+  columns:
+    -
+      - id: web
+        label: React web
+      - id: mobile
+        label: Expo mobile
+    -
+      - id: nginx
+        label: Nginx
+    -
+      - id: api
+        label: API
+        note:
+          tr: Express 5, Socket.IO 4
+          en: Express 5, Socket.IO 4
+    -
+      - id: postgres
+        label: PostgreSQL 18
+        note:
+          tr: veri + outbox
+          en: rows + outbox
+      - id: redis
+        label: Redis
+    -
+      - id: worker
+        label: Worker
+        note:
+          tr: outbox relay, medya
+          en: outbox relay, media
+      - id: scheduler
+        label: Scheduler
+    -
+      - id: rabbit
+        label: RabbitMQ
+      - id: s3
+        label: S3 + ImageKit
+  edges:
+    - from: web
+      to: nginx
+    - from: mobile
+      to: nginx
+    - from: nginx
+      to: api
+    - from: api
+      to: postgres
+    - from: api
+      to: redis
+    - from: postgres
+      to: worker
+      label: outbox
+    - from: postgres
+      to: scheduler
+    - from: worker
+      to: rabbit
+    - from: worker
+      to: s3

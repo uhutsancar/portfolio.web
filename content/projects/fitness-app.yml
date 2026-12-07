@@ -1,0 +1,29 @@
+slug: fitness-app
+order: 26
+featured: false
+name: Fitness App
+year: '2025'
+repo: https://github.com/uhutsancar/fitness-app.web
+icon: i-lucide-activity
+visual: 'screen:library'
+visualAlt:
+  tr: "ExerciseDB'yi RapidAPI üzerinden kullanan, kas grubuna göre egzersiz arayan MUI arayüzü."
+  en: An MUI interface that searches exercises by muscle group through ExerciseDB on RapidAPI.
+category:
+  tr: Egzersiz kütüphanesi
+  en: Exercise library
+summary:
+  tr: "ExerciseDB'yi RapidAPI üzerinden kullanan, kas grubuna göre egzersiz arayan MUI arayüzü."
+  en: An MUI interface that searches exercises by muscle group through ExerciseDB on RapidAPI.
+intro:
+  tr: "ExerciseDB'yi RapidAPI üzerinden kullanan, kas grubuna göre egzersiz arayan MUI arayüzü."
+  en: An MUI interface that searches exercises by muscle group through ExerciseDB on RapidAPI.
+stack:
+  - react
+  - mui
+  - rapidapi
+  - javascript
+sections: []
+highlights:
+  tr: []
+  en: []

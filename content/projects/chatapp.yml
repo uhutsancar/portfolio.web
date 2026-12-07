@@ -1,0 +1,74 @@
+slug: chatapp
+order: 7
+featured: true
+name: ChatApp
+year: '2025'
+repo: https://github.com/uhutsancar/ChatApp
+icon: i-lucide-message-circle
+visual: 'screen:chat'
+visualAlt:
+  tr: 'Solda çevrimiçi kullanıcılar, sağda birebir mesajlaşma akışı olan bir sohbet ekranı.'
+  en: A chat screen with online users on the left and a one-to-one conversation on the right.
+category:
+  tr: Gerçek zamanlı sohbet
+  en: Real-time chat
+summary:
+  tr: ASP.NET Core SignalR ve Angular ile çevrimiçi kullanıcıları ve birebir mesajları anlık gösteren sohbet uygulaması.
+  en: A chat app on ASP.NET Core SignalR and Angular that shows online users and one-to-one messages instantly.
+intro:
+  tr: >-
+    SignalR'ı uçtan uca öğrenmek için yazdığım bir sohbet uygulaması.
+    Kullanıcılar kayıt olup giriş yapıyor, kimin çevrimiçi olduğunu canlı
+    görüyor ve birebir yazışıyor. Backend ASP.NET Core Web API ve EF Core
+    (SQL Server), istemci Angular.
+  en: >-
+    A chat app I wrote to learn SignalR end to end. People sign up, see who
+    is online in real time and talk one to one. The backend is an ASP.NET
+    Core Web API with EF Core (SQL Server); the client is Angular.
+stack:
+  - csharp
+  - aspnet
+  - efcore
+  - signalr
+  - sqlserver
+  - angular
+  - typescript
+  - swagger
+sections:
+  - title:
+      tr: Hub ve bağlantılar
+      en: The hub and its connections
+    body:
+      tr: >-
+        ChatHub, bir kullanıcı bağlandığında ya da ayrıldığında bağlantı
+        kimliğini ve çevrimiçi durumunu veritabanında güncelleyip tüm
+        istemcilere yayınlıyor. Mesaj REST ile kaydediliyor, ardından alıcının
+        bağlantısına doğrudan SignalR ile gönderiliyor.
+      en: >-
+        When a user connects or leaves, ChatHub updates their connection id
+        and online status in the database and broadcasts it to every client.
+        A message is saved over REST and then pushed to the recipient's
+        connection directly through SignalR.
+  - title:
+      tr: Angular istemci
+      en: The Angular client
+    body:
+      tr: >-
+        @microsoft/signalr istemcisi Angular servislerinde tutuluyor; kullanıcı
+        listesi ve mesajlar bu servislerden bileşenlere akıyor. Profil
+        fotoğrafları sunucuda saklanıp statik dosya olarak sunuluyor.
+      en: >-
+        The @microsoft/signalr client lives in Angular services, and the user
+        list and messages flow from those services into components. Profile
+        pictures are stored on the server and served as static files.
+highlights:
+  tr:
+    - Çevrimiçi ve çevrimdışı durumun anlık yayını.
+    - EF Core migration'larıyla SQL Server şeması.
+    - Swagger ile belgelenen REST uç noktaları.
+    - Sohbet geçmişinin seçilen kişiye göre yüklenmesi.
+  en:
+    - Online and offline status broadcast instantly.
+    - A SQL Server schema managed with EF Core migrations.
+    - REST endpoints documented with Swagger.
+    - Chat history loaded per selected contact.

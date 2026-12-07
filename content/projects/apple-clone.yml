@@ -1,0 +1,28 @@
+slug: apple-clone
+order: 25
+featured: false
+name: Apple Clone
+year: '2025'
+repo: https://github.com/uhutsancar/apple.web
+icon: i-lucide-laptop
+visual: 'screen:landing'
+visualAlt:
+  tr: Angular 19 ile ürün sayfası yerleşimleri ve duyarlı tasarım çalışması.
+  en: A study of product page layouts and responsive design in Angular 19.
+category:
+  tr: Arayüz çalışması
+  en: Interface study
+summary:
+  tr: Angular 19 ile ürün sayfası yerleşimleri ve duyarlı tasarım çalışması.
+  en: A study of product page layouts and responsive design in Angular 19.
+intro:
+  tr: Angular 19 ile ürün sayfası yerleşimleri ve duyarlı tasarım çalışması.
+  en: A study of product page layouts and responsive design in Angular 19.
+stack:
+  - angular
+  - typescript
+  - css
+sections: []
+highlights:
+  tr: []
+  en: []

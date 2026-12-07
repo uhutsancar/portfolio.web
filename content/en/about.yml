@@ -1,0 +1,92 @@
+seo:
+  title: About
+  description: >-
+    Uhut Sancar: a frontend developer based in Bursa who has been building
+    products with Nuxt, Vue, Angular and React since 2023, and works on the
+    backend, mobile and cloud side as well.
+
+title: About
+subtitle: One step further, every day!
+
+years:
+  value: '+3'
+  label: Years of Industry Experience
+
+bio:
+  - >-
+    Hi, I'm Uhut Sancar. I live in Bursa, Türkiye, and have been building web
+    applications professionally since 2023. I studied Computer Engineering at
+    Kütahya Dumlupınar University and finished with a 3.38/4 GPA, after an
+    English preparatory year.
+  - >-
+    Most of my work is on the frontend. I don't see a product as just its
+    interface, though, so I also work on backend development, data modelling,
+    mobile apps and cloud services. Each project on this site is an attempt to
+    build a feature end to end, from the screen down to the database.
+  - >-
+    I build TypeScript, server-rendered applications with Nuxt and Vue. On
+    Angular I have worked with SSR, hydration, RxJS, guards, interceptors and
+    reactive forms; on React with Redux Toolkit, React Router and lazy routes.
+    On the backend I use .NET, Node.js, PostgreSQL and MongoDB; Kafka and
+    RabbitMQ for messaging; Docker, AWS and Azure to ship.
+  - >-
+    A page that only looks right on a desktop isn't finished for me. It has to
+    hold up at every screen size, the keyboard and modals have to behave on a
+    phone, and loading and error states have to read well. That matters as
+    much as the visual result.
+
+banner:
+  title: Think Beyond, Build Better
+
+values:
+  title: Values
+  items:
+    - Interfaces that work at every screen size, from the keyboard and on a slow connection
+    - Loading, empty and error states designed with as much care as the main screen
+    - Components with clear responsibilities, precise types and no repeated code
+    - Data models shaped by how the application queries them, with index and query cost considered up front
+    - Accessibility, SEO and performance treated as part of the product, not as extras
+    - Understanding an existing codebase and following the team's standards
+    - Writing decisions down, and using code review as a way to learn together
+
+experience:
+  title: Experience
+  items:
+    - role: Software Developer Intern
+      company: trex
+      period: '2026'
+      url: https://trex.com.tr/tr/
+      text: >-
+        As a full-time intern I built landing pages and dashboards with Nuxt,
+        Nuxt UI, Vue, TypeScript and Pinia.
+    - role: Junior Frontend Developer
+      company: Diam&Tech
+      period: 2023 – 2025
+      url: https://www.linkedin.com/company/diamntech/home/
+      text: >-
+        For two years, part time, I built client-facing web applications with
+        Angular and React: component architecture, REST API integrations,
+        responsive design, accessibility, SSR, SEO and performance. I worked
+        with international teams across time zones and took part in code
+        review.
+    - role: Computer Engineering
+      company: Kütahya Dumlupınar University
+      period: 2021 – 2026
+      text: >-
+        Finished with a 3.38/4 GPA, after an English preparatory year.
+
+principles:
+  - title: Mission
+    text: >-
+      To be a developer who doesn't just implement the design I'm handed, but
+      contributes to a product's architecture, performance and user
+      experience; to think about a feature end to end, from the interface to
+      the database, and to add sustainable solutions to an existing project.
+  - title: Vision
+    text: >-
+      To grow into a software engineer who can build products end to end by
+      combining frontend experience with backend, mobile and cloud; to build
+      systems that scale, can be observed and stay maintainable for years.
+
+contact:
+  tagline: Ready to join your next team!

@@ -1,0 +1,81 @@
+slug: uber-clone
+order: 6
+featured: true
+name: Ride
+year: '2026'
+repo: https://github.com/uhutsancar/uber-clone.mobile
+icon: i-lucide-car-front
+visual: 'screen:ride'
+visualAlt:
+  tr: Haritada çizilmiş bir rota ve altta araç seçimi panelinin olduğu bir telefon ekranı.
+  en: A phone screen with a route drawn on a map and a ride selection sheet below it.
+category:
+  tr: Mobil yolculuk uygulaması
+  en: Mobile ride hailing
+summary:
+  tr: Harita üzerinde rota, sürücü seçimi ve uygulama içi ödemeyle Uber benzeri bir yolculuk çağırma uygulaması.
+  en: An Uber-style ride hailing app with routes on a map, driver selection and in-app payment.
+intro:
+  tr: >-
+    Expo Router ile yazdığım bir yolculuk çağırma uygulaması. Kullanıcı
+    konumunu ve gideceği yeri seçiyor, haritada rotayı ve yakındaki
+    sürücüleri görüyor, bir sürücü seçip Stripe ile ödeyerek yolculuğu
+    onaylıyor. Kimlik doğrulama Clerk, veri Neon serverless PostgreSQL
+    üzerinde.
+  en: >-
+    A ride hailing app I wrote with Expo Router. The rider picks their
+    location and destination, sees the route and nearby drivers on a map,
+    chooses a driver and confirms the ride by paying with Stripe.
+    Authentication runs on Clerk and data on Neon serverless PostgreSQL.
+stack:
+  - reactnative
+  - expo
+  - typescript
+  - nativewind
+  - zustand
+  - clerk
+  - stripe
+  - neon
+  - googlemaps
+sections:
+  - title:
+      tr: Uygulamanın içindeki API
+      en: An API inside the app
+    body:
+      tr: >-
+        Sürücüler, yolculuklar, kullanıcılar ve ödeme niyeti Expo Router'ın
+        API route'larıyla (+api.ts) yazıldı; Neon'un serverless sürücüsüyle
+        PostgreSQL'e bağlanıyor. Stripe tarafında ödeme niyeti sunucuda
+        oluşturuluyor, kart bilgisi uygulamada Stripe'ın kendi sayfasıyla
+        alınıyor.
+      en: >-
+        Drivers, rides, users and the payment intent are written as Expo
+        Router API routes (+api.ts) that talk to PostgreSQL through Neon's
+        serverless driver. On the Stripe side the payment intent is created on
+        the server, and card details are collected in the app with Stripe's
+        own payment sheet.
+  - title:
+      tr: Harita ve dokunuş hissi
+      en: The map and how it feels
+    body:
+      tr: >-
+        Rota react-native-maps-directions ile çiziliyor, adresler Google
+        Places otomatik tamamlamasıyla seçiliyor. Alt panel @gorhom/bottom-sheet
+        ve Reanimated ile parmağı takip ediyor; konum ve seçilen sürücü
+        Zustand store'larında tutuluyor.
+      en: >-
+        The route is drawn with react-native-maps-directions and addresses
+        come from Google Places autocomplete. The bottom panel follows the
+        finger with @gorhom/bottom-sheet and Reanimated, and the location and
+        selected driver live in Zustand stores.
+highlights:
+  tr:
+    - E-posta doğrulamalı kayıt ve Google ile giriş (Clerk).
+    - Geçmiş yolculuklar, profil ve sohbet sekmeleri.
+    - NativeWind ile Tailwind sınıflarıyla stil.
+    - Güvenli depolama, konum izni ve haptics gibi Expo modülleri.
+  en:
+    - Sign-up with e-mail verification and Google sign-in (Clerk).
+    - Tabs for past rides, profile and chat.
+    - Styling with Tailwind classes through NativeWind.
+    - Expo modules for secure storage, location permission and haptics.

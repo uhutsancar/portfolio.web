@@ -1,133 +1,56 @@
 <script setup lang="ts">
-import NumberFlow from '@number-flow/vue'
+/*
+ * The blog: the title and what the posts are about, the newest post large
+ * on a black band, then the rest three to a row (two on tablets, one on
+ * phones). Every post names the project it came from.
+ */
+const { t } = useI18n()
+const posts = await useBlogPosts()
+const { data: projects } = await useProjects()
 
-const { data: page } = await useAsyncData(
-  'blog-page',
-  () => {
-    return queryCollection('pages')
-      .path('/blog')
-      .first()
-  },
-)
-
-if (!page.value) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: 'Blog page not found',
-    fatal: true,
-  })
-}
-
-const { data: posts } = await useAsyncData(
-  'blog-posts',
-  () => {
-    return queryCollection('blog')
-      .order('date', 'DESC')
-      .all()
-  },
-)
-
-const postCount = computed(() => posts.value?.length ?? 0)
-
-function formatDate(
-  value: Date | string,
-) {
-  return new Intl.DateTimeFormat(
-    'en-US',
-    {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      timeZone: 'UTC',
-    },
-  ).format(
-    new Date(value),
-  )
-}
-
-const title
-  = page.value.seo?.title
-    ?? page.value.title
-
-const description
-  = page.value.seo?.description
-    ?? page.value.description
+const lead = computed(() => posts.value[0])
+const rest = computed(() => posts.value.slice(1))
+const projectName = (slug?: string) => projects.value.find(project => project.slug === slug)?.name
 
 useSeoMeta({
-  title,
-  description,
-  ogTitle: title,
-  ogDescription: description,
-  twitterTitle: title,
-  twitterDescription: description,
-  twitterCard: 'summary_large_image',
+  title: () => t('blog.seoTitle'),
+  description: () => t('blog.seoDescription'),
+  ogTitle: () => t('blog.seoTitle'),
+  ogDescription: () => t('blog.seoDescription'),
 })
 </script>
 
 <template>
-  <UPage v-if="page">
-    <UPageHero
-      :title="page.title"
-      :ui="{
-        container: 'items-start',
-        title: 'mx-0 text-left',
-        description: 'mx-0 text-left',
-      }"
-    >
-      <template #description>
-        <p class="mx-0 text-left text-base text-muted">
-          {{ page.description }}
+  <div class="surface-light">
+    <header class="site-container pt-[clamp(3.5rem,7vw,6.5rem)] pb-[clamp(3rem,6vw,5.5rem)]">
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <h1 class="reveal text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
+          {{ t('blog.title') }}
+        </h1>
+        <p class="reveal max-w-[36rem] text-[clamp(1rem,1.1vw,1.1875rem)] leading-[1.7] text-ink/72">
+          {{ t('blog.description') }}
         </p>
-        <p class="mx-0 mt-3 flex items-center gap-1.5 text-left text-sm text-muted">
-          <NumberFlow
-            :value="postCount"
-            class="font-semibold tabular-nums text-highlighted"
-          />
-          <span>posts published</span>
-        </p>
-      </template>
-    </UPageHero>
+      </div>
+    </header>
 
-    <UPageSection
-      :ui="{
-        container: 'pt-0!',
-      }"
-    >
-      <UBlogPosts
-        orientation="vertical"
-        class="max-w-2xl"
-      >
-        <Motion
-          v-for="(post, index) in posts"
-          :key="post.id"
-          :initial="{
-            opacity: 0,
-            transform: 'translateY(10px)',
-          }"
-          :while-in-view="{
-            opacity: 1,
-            transform: 'translateY(0)',
-          }"
-          :transition="{
-            duration: 0.4,
-            delay: index * 0.1,
-          }"
-          :in-view-options="{
-            once: true,
-          }"
-        >
-          <UBlogPost
-            :title="post.title"
-            :description="post.description"
-            :image="post.image"
-            :date="formatDate(post.date)"
-            :to="post.path"
-            orientation="horizontal"
-            variant="naked"
-            class="block transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:scale-[1.01] cursor-pointer"
-          />
-        </Motion>
-      </UBlogPosts>
-    </UPageSection>
-  </UPage>
+    <p v-if="!lead" class="site-container pb-24 text-lg text-slate">
+      {{ t('blog.empty') }}
+    </p>
+
+    <template v-else>
+      <section class="bg-ink text-paper" :aria-label="t('blog.latest')">
+        <div class="site-container py-[clamp(3rem,6vw,5.5rem)]">
+          <BlogCard :post="lead" lead tone="dark" :project="projectName(lead.project)" class="reveal" />
+        </div>
+      </section>
+
+      <section v-if="rest.length" class="site-container py-[clamp(3.5rem,6vw,6rem)]" :aria-label="t('blog.all')">
+        <ul class="grid gap-x-[clamp(1.5rem,2.6vw,2.75rem)] gap-y-[clamp(3rem,5vw,4.5rem)] md:grid-cols-2 lg:grid-cols-3">
+          <li v-for="post in rest" :key="post.path" class="reveal">
+            <BlogCard :post="post" :project="projectName(post.project)" />
+          </li>
+        </ul>
+      </section>
+    </template>
+  </div>
 </template>

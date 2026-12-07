@@ -1,0 +1,31 @@
+slug: motionmeet-v1
+order: 27
+featured: false
+name: MotionMeet v1
+year: '2025'
+repo: https://github.com/uhutsancar/motionmeet.app
+icon: i-lucide-history
+visual: 'screen:feed'
+visualAlt:
+  tr: "MotionMeet'in monorepo öncesi ilk sürümü: React ve Redux istemci, Clerk ile giriş, Express ve MongoDB (Mongoose) backend."
+  en: "MotionMeet's first version before the monorepo: a React and Redux client, Clerk sign-in, and an Express and MongoDB (Mongoose) backend."
+category:
+  tr: İlk sürüm
+  en: First version
+summary:
+  tr: "MotionMeet'in monorepo öncesi ilk sürümü: React ve Redux istemci, Clerk ile giriş, Express ve MongoDB (Mongoose) backend."
+  en: "MotionMeet's first version before the monorepo: a React and Redux client, Clerk sign-in, and an Express and MongoDB (Mongoose) backend."
+intro:
+  tr: "MotionMeet'in monorepo öncesi ilk sürümü: React ve Redux istemci, Clerk ile giriş, Express ve MongoDB (Mongoose) backend."
+  en: "MotionMeet's first version before the monorepo: a React and Redux client, Clerk sign-in, and an Express and MongoDB (Mongoose) backend."
+stack:
+  - react
+  - redux
+  - clerk
+  - node
+  - express
+  - mongodb
+sections: []
+highlights:
+  tr: []
+  en: []

@@ -1,0 +1,171 @@
+slug: supbort
+order: 3
+featured: true
+name: Supbort.io
+year: '2026'
+repo: https://github.com/uhutsancar/support.io
+icon: i-lucide-messages-square
+visual: supbort
+visualAlt:
+  tr: Supbort.io temsilci gelen kutusu; ziyaretçinin teslimat adresi sorusu sahiplenilmiş ve yanıtlanmış.
+  en: The Supbort.io agent inbox, with a visitor's delivery address question claimed and answered.
+category:
+  tr: Canlı destek SaaS
+  en: Live chat SaaS
+summary:
+  tr: Ziyaretçinin herhangi bir siteden yazdığı, temsilcilerin ortak gelen kutusundan anında yanıtladığı canlı destek ürünü.
+  en: A live chat product where visitors write from any website and agents answer in real time from a shared inbox.
+intro:
+  tr: >-
+    Supbort.io, web sitelerine tek bir script etiketiyle eklenen bir canlı
+    destek ürünü. Ziyaretçi sohbet balonundan yazıyor, işletmenin
+    temsilcileri ortak gelen kutusundan gerçek zamanlı yanıtlıyor; arada
+    isteğe bağlı bir SSS asistanı var. Tamamı Docker Compose ile yerelde,
+    bulut hesabı ya da API anahtarı olmadan çalışıyor.
+  en: >-
+    Supbort.io is a live chat product added to a website with one script tag.
+    Visitors write from a chat bubble, the business's agents answer in real
+    time from a shared inbox, with an optional FAQ assistant in between. All
+    of it runs locally with Docker Compose, with no cloud account or API key.
+stack:
+  - node
+  - express
+  - socketio
+  - typescript
+  - postgresql
+  - redis
+  - react
+  - vite
+  - s3
+  - gemini
+  - paddle
+  - caddy
+  - docker
+  - playwright
+sections:
+  - title:
+      tr: 25,6 KB'lık sohbet balonu
+      en: A 25.6 KB chat bubble
+    body:
+      tr: >-
+        Balon, sitenin kendi stillerinden etkilenmesin diye Shadow DOM içinde
+        çalışan, bağımlılığı olmayan bir script. Gzip'li boyutu 25,6 KB;
+        derleme sırasında 35 KB'lık bir bütçeyle kontrol ediliyor. 8 dil,
+        sohbet öncesi ve çevrimdışı formlar, puanlama, dosya paylaşımı ve
+        kimlik doğrulama destekliyor.
+      en: >-
+        The bubble is a dependency-free script running inside Shadow DOM, so
+        the host site's styles cannot reach it. It weighs 25.6 KB gzipped and
+        the build checks it against a 35 KB budget. It supports 8 languages,
+        pre-chat and offline forms, ratings, file sharing and identity
+        verification.
+  - title:
+      tr: Bir mesajın yolculuğu
+      en: How one message travels
+    body:
+      tr: >-
+        Balon önce sitenin anahtarıyla oturum istiyor; backend sayfanın
+        origin'ini kontrol edip imzalı bir ziyaretçi token'ı dönüyor. Mesajlar
+        istemci mesaj kimliğiyle gönderiliyor ve bir ziyaretçinin mesajları
+        sırayla işleniyor. Aynı kimlikle tekrar gönderilen mesaj ikinci bir
+        kayıt yerine aynı mesajı döndürüyor. Çevrimdışı kalan istemci, sahip
+        olduğu son mesajdan sonrasını istiyor.
+      en: >-
+        The bubble first asks for a session with the site key; the backend
+        checks the page's origin and returns a signed visitor token. Messages
+        carry a client message id and one visitor's messages are handled
+        strictly in order. A resend with the same id returns the same message
+        instead of a second one. A client that was offline asks only for what
+        came after its last message.
+  - title:
+      tr: Redis ile ölçeklenen Socket.IO
+      en: Socket.IO that scales with Redis
+    body:
+      tr: >-
+        Redis; Socket.IO adapter'ını (birden fazla backend süreci aynı odaları
+        paylaşsın diye), hız sınırı sayaçlarını ve kısa ömürlü okuma önbelleğini
+        taşıyor. Redis'e ulaşılamazsa her biri sürecin kendisine geri düşüyor.
+        PostgreSQL 16 üzerinde 31 migration ile kurulan şema tek doğru kaynak.
+      en: >-
+        Redis carries the Socket.IO adapter (so several backend processes
+        share rooms), rate limit counters and a short-lived read cache. Each
+        falls back to the process itself when Redis is unreachable. A schema
+        built by 31 migrations on PostgreSQL 16 is the single source of truth.
+  - title:
+      tr: Kişisel veriyi koruyan asistan
+      en: An assistant that protects personal data
+    body:
+      tr: >-
+        Google Gemini ile çalışan SSS asistanına yalnızca sitenin SSS kayıtları,
+        en uygun bilgi parçaları ve ziyaretçinin son mesajı gidiyor. E-posta,
+        telefon ve uzun rakam dizileri maskeleniyor; kart numarası, IBAN ya da
+        T.C. kimlik numarası içeren mesaj hiç gönderilmiyor ve bir insana
+        aktarılıyor.
+      en: >-
+        The FAQ assistant on Google Gemini only receives the site's FAQ
+        entries, the best-matching knowledge passages and the visitor's latest
+        message. E-mail addresses, phone numbers and long digit runs are
+        masked; a message with a card number, IBAN or Turkish ID number is not
+        sent at all and goes to a person.
+highlights:
+  tr:
+    - 'Backend entegrasyon testleri: 320 test, 318 geçen, 2 atlanan, 0 hatalı.'
+    - "Tarayıcı testleri: Chrome, WebKit (iPhone, iPad, Safari) ve Firefox'ta 41 Playwright testi."
+    - Panelin ilk yüklemesi 148,2 KB gzip; widget 25,6 KB.
+    - Dosyalar yerel diskte ya da AWS S3'te (R2 ve MinIO uyumlu) saklanıyor.
+    - Paddle ile faturalandırma, TOTP iki adımlı doğrulama, Web Push, Slack ve Telegram entegrasyonları.
+    - WordPress eklentisi, Shopify tema uzantısı ve Google Tag Manager şablonu.
+  en:
+    - 'Backend integration suite: 320 tests, 318 pass, 2 skipped, 0 fail.'
+    - 'Browser suite: 41 Playwright tests across Chrome, WebKit (iPhone, iPad, Safari) and Firefox.'
+    - The panel's first load is 148.2 KB gzipped; the widget is 25.6 KB.
+    - Files are stored on local disk or on AWS S3 (compatible with R2 and MinIO).
+    - Paddle billing, TOTP two-factor sign-in, Web Push, Slack and Telegram integrations.
+    - A WordPress plugin, a Shopify theme extension and a Google Tag Manager template.
+diagram:
+  columns:
+    -
+      - id: widget
+        label: Chat bubble
+        note:
+          tr: Shadow DOM, 25,6 KB
+          en: Shadow DOM, 25.6 KB
+      - id: panel
+        label: Agent panel
+        note:
+          tr: React, Vite
+          en: React, Vite
+    -
+      - id: caddy
+        label: Caddy
+    -
+      - id: api
+        label: Express + Socket.IO
+        note:
+          tr: widget ve admin namespace'leri
+          en: widget and admin namespaces
+    -
+      - id: postgres
+        label: PostgreSQL 16
+      - id: redis
+        label: Redis 7
+      - id: s3
+        label: AWS S3
+      - id: gemini
+        label: Gemini
+  edges:
+    - from: widget
+      to: caddy
+      label: WSS
+    - from: panel
+      to: caddy
+    - from: caddy
+      to: api
+    - from: api
+      to: postgres
+    - from: api
+      to: redis
+    - from: api
+      to: s3
+    - from: api
+      to: gemini

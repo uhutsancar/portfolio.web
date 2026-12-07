@@ -1,71 +1,47 @@
 <script setup lang="ts">
-const colorMode = useColorMode()
-
-const themeColor = computed(() => {
-  return colorMode.value === 'dark'
-    ? '#18181b'
-    : '#ffffff'
-})
+const { t, locale } = useI18n()
+const localeHead = useLocaleHead({ seo: true })
+const siteUrl = useRuntimeConfig().public.siteUrl
 
 useHead({
   htmlAttrs: {
-    lang: 'tr',
+    lang: () => localeHead.value.htmlAttrs?.lang ?? locale.value,
   },
 
-  titleTemplate: title => title ? `${title} — Uhut Sancar` : 'Uhut Sancar — Frontend Developer',
+  titleTemplate: title => title
+    ? t('site.titleTemplate').replace('%s', title)
+    : t('site.defaultTitle'),
 
-  meta: [
-    {
-      charset: 'utf-8',
-    },
-    {
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1',
-    },
-    {
-      name: 'theme-color',
-      content: themeColor,
-    },
-    {
-      name: 'robots',
-      content: 'index, follow',
-    },
+  meta: () => [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+    { name: 'theme-color', content: '#000000' },
+    { name: 'color-scheme', content: 'dark light' },
+    { name: 'format-detection', content: 'telephone=no' },
+    ...(localeHead.value.meta ?? []),
   ],
 
-  link: [
-    {
-      rel: 'icon',
-      sizes: 'any',
-      href: '/favicon.ico',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      media: '(prefers-color-scheme: light)',
-      href: '/profile_black.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      media: '(prefers-color-scheme: dark)',
-      href: '/profile_white.png',
-    },
-    {
-      rel: 'apple-touch-icon',
-      href: '/profile_black.png',
-    },
+  link: () => [
+    { rel: 'icon', sizes: 'any', href: '/favicon.ico' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+    { rel: 'apple-touch-icon', href: '/profile_black.png' },
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: 'Uhut Sancar — Blog',
-      href: '/rss.xml',
+      title: `Uhut Sancar Blog (${locale.value.toUpperCase()})`,
+      href: locale.value === 'en' ? '/en/rss.xml' : '/rss.xml',
     },
-    {
-      rel: 'sitemap',
-      type: 'application/xml',
-      href: '/sitemap.xml',
-    },
+    ...(localeHead.value.link ?? []),
   ],
+})
+
+useSeoMeta({
+  ogSiteName: 'Uhut Sancar',
+  ogType: 'website',
+  ogImage: `${siteUrl}/og.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t('site.defaultTitle'),
+  twitterCard: 'summary_large_image',
 })
 </script>
 
