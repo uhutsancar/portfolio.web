@@ -40,9 +40,13 @@ const TECH_WORDS: [RegExp, string][] = [
   [/s3/i, 's3'],
   [/gemini/i, 'gemini'],
   [/ocelot/i, 'ocelot'],
+  [/stripe/i, 'stripe'],
 ]
 const ROLE_WORDS: [RegExp, string][] = [
   [/identity|auth/i, 'i-lucide-key-round'],
+  [/routing|pricing/i, 'i-lucide-route'],
+  [/marketplace|dispatch/i, 'i-lucide-map-pinned'],
+  [/^ride$/i, 'i-lucide-car-front'],
   [/payment/i, 'i-lucide-credit-card'],
   [/notification|alert/i, 'i-lucide-bell'],
   [/worker|scheduler|builder|relay/i, 'i-lucide-cog'],

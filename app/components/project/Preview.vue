@@ -23,7 +23,10 @@ const phone = computed(() => props.slug === 'motionmeet' || (kind.value !== null
 </script>
 
 <template>
-  <div class="preview relative aspect-[16/10] overflow-hidden rounded-[0.9rem]" :class="phone ? 'preview--phone' : 'preview--window'" aria-hidden="true">
+  <div v-if="visual.startsWith('/')" class="preview relative aspect-[16/10] overflow-hidden rounded-[0.9rem]" aria-hidden="true">
+    <NuxtImg :src="visual" alt="" width="1672" height="941" :sizes="sizes" loading="lazy" class="absolute inset-0 size-full object-cover" />
+  </div>
+  <div v-else class="preview relative aspect-[16/10] overflow-hidden rounded-[0.9rem]" :class="phone ? 'preview--phone' : 'preview--window'" aria-hidden="true">
     <template v-if="phone">
       <DevicePhone class="phone absolute left-1/2 w-[31%]">
         <ScreensMotionMeet v-if="slug === 'motionmeet'" />

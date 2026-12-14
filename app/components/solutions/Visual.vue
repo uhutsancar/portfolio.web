@@ -72,7 +72,7 @@ const CODE = [
           </div>
         </div>
         <DevicePhone class="flow-phone flow-phone--a absolute">
-          <ScreensApp kind="ride" name="Ride" />
+          <ScreensRyde view="trip" />
         </DevicePhone>
         <DevicePhone class="flow-phone flow-phone--b absolute">
           <ScreensMotionMeet />

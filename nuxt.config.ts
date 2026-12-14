@@ -188,6 +188,10 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      // Ryde was listed as uber-clone before it grew into a platform.
+      '/projects/uber-clone': { redirect: { to: '/projects/ryde', statusCode: 301 } },
+      '/en/projects/uber-clone': { redirect: { to: '/en/projects/ryde', statusCode: 301 } },
+
       '/sitemap.xml': {
         headers: {
           'Cache-Control': 'public, max-age=86400',

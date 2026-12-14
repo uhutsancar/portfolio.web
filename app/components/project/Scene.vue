@@ -5,7 +5,8 @@
  * laptop for Seanscope, a display for Velora, both for Supbort's agent
  * inbox and storefront widget, phones for MotionMeet); the rest show an
  * interface drawn for their kind of product ("screen:<kind>"), on a laptop
- * or, for the mobile apps, a phone. The scene arrives tilted and settles
+ * or, for the mobile apps, a phone. A visual given as an image path is a
+ * photograph of the product on its own devices (Ryde). The scene arrives tilted and settles
  * flat as the page starts to scroll.
  */
 import type { ScreenKind } from '~/components/screens/App.vue'
@@ -14,6 +15,8 @@ const props = defineProps<{
   visual: string
   alt: string
   name: string
+  /** The scene opens the page: load its photograph first. */
+  priority?: boolean
 }>()
 
 const PHONE_KINDS: ScreenKind[] = ['ride']
@@ -22,7 +25,8 @@ const root = useTemplateRef<HTMLElement>('root')
 useScrollProgress(root, { mode: 'through' })
 
 const screen = computed(() => props.visual.startsWith('screen:') ? props.visual.slice(7) as ScreenKind : null)
-const sceneClass = computed(() => screen.value ? (PHONE_KINDS.includes(screen.value) ? 'phone' : 'laptop') : props.visual)
+const photo = computed(() => props.visual.startsWith('/'))
+const sceneClass = computed(() => photo.value ? 'photo' : screen.value ? (PHONE_KINDS.includes(screen.value) ? 'phone' : 'laptop') : props.visual)
 </script>
 
 <template>
@@ -90,6 +94,20 @@ const sceneClass = computed(() => screen.value ? (PHONE_KINDS.includes(screen.va
         </div>
       </template>
 
+      <!-- A photograph of the product on its devices (Ryde's three iPhones). -->
+      <template v-else-if="photo">
+        <NuxtImg
+          :src="visual"
+          alt=""
+          width="1672"
+          height="941"
+          sizes="sm:100vw md:800px"
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : 'auto'"
+          class="photo block aspect-[16/9] w-full object-cover"
+        />
+      </template>
+
       <template v-else-if="screen && PHONE_KINDS.includes(screen)">
         <div class="relative mx-auto aspect-[1000/620] w-full">
           <span class="halo absolute inset-[8%_22%] rounded-full" aria-hidden="true" />
@@ -128,6 +146,7 @@ const sceneClass = computed(() => screen.value ? (PHONE_KINDS.includes(screen.va
 }
 
 .scene--phone .scene-tilt,
+.scene--photo .scene-tilt,
 .scene--motionmeet .scene-tilt {
   transform: translate3d(0, calc((1 - var(--flat)) * 1.5rem), 0);
 }
@@ -137,6 +156,11 @@ const sceneClass = computed(() => screen.value ? (PHONE_KINDS.includes(screen.va
     opacity: 0;
     filter: blur(10px);
   }
+}
+
+.photo {
+  border-radius: 1.1rem;
+  box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.55);
 }
 
 .halo {

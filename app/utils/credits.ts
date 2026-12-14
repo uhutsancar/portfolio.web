@@ -44,4 +44,18 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Bursa,_hotel_kitap_evi,_terrazza,_vista_09.jpg',
   },
+  {
+    image: '/images/projects/ryde-welcome.jpg',
+    title: 'Foggy street at night (Ryde onboarding)',
+    author: 'Bruno BD (Unsplash)',
+    license: 'Unsplash License',
+    source: 'https://unsplash.com/license',
+  },
+  {
+    image: '/images/projects/ryde-map.svg',
+    title: 'Street map of central Bursa (Ryde live trip)',
+    author: 'OpenStreetMap contributors',
+    license: 'ODbL 1.0',
+    source: 'https://www.openstreetmap.org/copyright',
+  },
 ]

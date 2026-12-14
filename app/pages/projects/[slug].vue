@@ -66,7 +66,7 @@ function formatDate(value: string) {
 
     <header class="hero">
       <div class="site-container pt-12 sm:pt-16">
-        <ProjectScene :visual="project.visual" :alt="l(project.visualAlt)" :name="project.name" />
+        <ProjectScene :visual="project.visual" :alt="l(project.visualAlt)" :name="project.name" priority />
       </div>
 
       <div class="site-container pt-[clamp(2rem,4vw,3.5rem)] pb-[clamp(3rem,5vw,4.5rem)]">
@@ -104,6 +104,8 @@ function formatDate(value: string) {
         </div>
       </div>
     </section>
+
+    <ProjectPhones v-if="project.phones?.length" :title="t('projects.screens')" :phones="project.phones" />
 
     <ProjectDiagram
       v-if="project.diagram"

@@ -5,7 +5,7 @@ import type { Project } from '~/composables/useLocaleContent'
  * The projects page, built as a sequence of stages rather than a list of
  * cards:
  *
- * - The four flagship products each get a full-width stage, alternating a
+ * - The five flagship products each get a full-width stage, alternating a
  *   lit gray room and a dark one, with the product's machines in the middle
  *   (the same scene that opens its page) and the name, the summary and the
  *   technologies under it.
@@ -31,8 +31,8 @@ const localePath = useLocalePath()
 const l = useLocalized()
 
 const featured = computed(() => props.projects.filter(p => p.featured))
-const flagship = computed(() => featured.value.slice(0, 4))
-const more = computed(() => featured.value.slice(4))
+const flagship = computed(() => featured.value.slice(0, 5))
+const more = computed(() => featured.value.slice(5))
 const archive = computed(() => props.projects.filter(p => !p.featured))
 
 const detail = (project: Project) => localePath(`/projects/${project.slug}`)

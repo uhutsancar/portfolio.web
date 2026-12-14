@@ -209,7 +209,7 @@ solutions:
         permissions, secure storage, weak connections. With React Native and
         Expo I ship iOS and Android from one codebase while sharing the same
         TypeScript contracts with the web app and the backend. MotionMeet and
-        Ride were written this way.
+        Ryde were written this way.
       sections:
         - title: Planning Ahead
           text: >-
@@ -221,19 +221,21 @@ solutions:
         - title: Prototype
           text: >-
             With Expo the first version opens on a real device right away. In
-            Ride, drivers, rides and the payment intent were first written as
+            Ryde, drivers, rides and the payment intent were first written as
             Expo Router API routes inside the app, so the whole flow could be
-            tried without setting up a separate server.
+            tried without a separate server; once it worked, each part moved
+            into its own service behind an API gateway.
         - title: A Strong Foundation
           text: >-
             Sign-in (Clerk), payments (Stripe) and maps (Google Maps) are
             wired in through their own SDKs with server-side checks. With
             Stripe the payment intent is created on the server, and the card
             details are taken on Stripe's own sheet without ever touching the
-            app.
+            app. In Ryde the fare is only held on the card and captured when
+            the trip ends.
         - title: Meeting the End User
           text: >-
-            The feel of touch lives in the details. Ride's bottom sheet
+            The feel of touch lives in the details. Ryde's bottom sheet
             follows the finger one to one with @gorhom/bottom-sheet and
             Reanimated, and addresses are picked with Google Places
             autocomplete. MotionMeet works in Turkish and English, in light
@@ -251,7 +253,7 @@ solutions:
             verifies the owner, size and signature of each file. Messages
             arrive at once over session-bound sockets, and caches are
             invalidated the moment access narrows.
-      projects: [motionmeet, uber-clone]
+      projects: [ryde, motionmeet]
       stack: [reactnative, expo, typescript, nativewind, zustand, clerk, stripe, googlemaps, turborepo]
     - id: backend
       title: Backend and APIs
@@ -307,7 +309,7 @@ solutions:
             lease in PostgreSQL for each job, so the same job never runs in
             two processes. Health checks and correlation IDs make a problem
             easy to trace.
-      projects: [velora, supbort, chatapp]
+      projects: [velora, supbort, ryde, chatapp]
       stack: [dotnet, efcore, node, express, signalr, socketio, postgresql, sqlserver, redis]
     - id: architecture
       title: System Design
@@ -363,7 +365,7 @@ solutions:
             Correlation IDs and OpenTelemetry traces follow an order from the
             gateway to the database, and Seanscope keeps its recovery state
             durable in Redis with AOF.
-      projects: [velora, seanscope, motionmeet]
+      projects: [velora, seanscope, ryde, motionmeet]
       stack: [rabbitmq, kafka, ocelot, consul, redis, postgresql, docker, opentelemetry]
     - id: devops
       title: Cloud and DevOps

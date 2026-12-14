@@ -213,7 +213,7 @@ solutions:
         eden paneller, konum izni, güvenli depolama, zayıf bağlantı. React
         Native ve Expo ile iOS ve Android'i tek kod tabanından çıkarırken web
         ve backend ile aynı TypeScript sözleşmelerini paylaşıyorum. MotionMeet
-        ve Ride bu yaklaşımla yazıldı.
+        ve Ryde bu yaklaşımla yazıldı.
       sections:
         - title: Geleceği Planlamak
           text: >-
@@ -224,19 +224,21 @@ solutions:
             üç taraf da aynı anda haberdar oluyor.
         - title: Prototip
           text: >-
-            Expo ile ilk sürüm gerçek cihazda hemen açılıyor. Ride'da
+            Expo ile ilk sürüm gerçek cihazda hemen açılıyor. Ryde'da
             sürücüler, yolculuklar ve ödeme niyeti önce Expo Router'ın API
             route'larıyla uygulamanın içinde yazıldı; ayrı bir sunucu kurmadan
-            akışın tamamı denenebildi.
+            akışın tamamı denenebildi. Akış oturunca her parça API gateway'in
+            arkasında kendi servisine taşındı.
         - title: Sağlam Bir Altyapı
           text: >-
             Kimlik doğrulama (Clerk), ödeme (Stripe) ve harita (Google Maps)
             kendi SDK'larıyla ve sunucu tarafı kontrollerle bağlanıyor. Stripe'ta
             ödeme niyeti sunucuda oluşturuluyor; kart bilgisi uygulamaya hiç
-            uğramadan Stripe'ın kendi sayfasında alınıyor.
+            uğramadan Stripe'ın kendi sayfasında alınıyor. Ryde'da ücret kartta
+            yalnızca provizyon olarak tutuluyor, yolculuk bitince çekiliyor.
         - title: Son Kullanıcıyla Buluşma
           text: >-
-            Dokunuş hissi ayrıntılarda saklı. Ride'ın alt paneli
+            Dokunuş hissi ayrıntılarda saklı. Ryde'ın alt paneli
             @gorhom/bottom-sheet ve Reanimated ile parmağı birebir takip
             ediyor, adresler Google Places otomatik tamamlamasıyla seçiliyor.
             MotionMeet Türkçe ve İngilizce, açık ve koyu temayla kullanılıyor.
@@ -254,7 +256,7 @@ solutions:
             sahibini, boyutunu ve imzasını doğruluyor. Mesajlar oturuma bağlı
             socket'lerle anında geliyor, erişim daraldığında önbellekler hemen
             geçersiz kılınıyor.
-      projects: [motionmeet, uber-clone]
+      projects: [ryde, motionmeet]
       stack: [reactnative, expo, typescript, nativewind, zustand, clerk, stripe, googlemaps, turborepo]
     - id: backend
       title: Backend ve API
@@ -309,7 +311,7 @@ solutions:
             bir kilit alıyor; aynı iş iki süreçte birden çalışmıyor. Sağlık
             kontrolleri ve korelasyon kimlikleri bir sorunun izini sürmeyi
             kolaylaştırıyor.
-      projects: [velora, supbort, chatapp]
+      projects: [velora, supbort, ryde, chatapp]
       stack: [dotnet, efcore, node, express, signalr, socketio, postgresql, sqlserver, redis]
     - id: architecture
       title: Sistem Tasarımı
@@ -364,7 +366,7 @@ solutions:
             Korelasyon kimlikleri ve OpenTelemetry izleri bir siparişi
             gateway'den veritabanına kadar takip ediyor; Seanscope'un kurtarma
             durumu Redis'te AOF ile kalıcı tutuluyor.
-      projects: [velora, seanscope, motionmeet]
+      projects: [velora, seanscope, ryde, motionmeet]
       stack: [rabbitmq, kafka, ocelot, consul, redis, postgresql, docker, opentelemetry]
     - id: devops
       title: Bulut ve DevOps

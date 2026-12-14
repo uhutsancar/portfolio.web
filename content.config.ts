@@ -310,6 +310,12 @@ export default defineContentConfig({
           body: localized,
         })),
         highlights: localizedList,
+        phones: z.array(z.object({
+          screen: z.string().editor({
+            description: 'A built-in phone screen: ryde-welcome, ryde-trip or ryde-account.',
+          }),
+          caption: localized,
+        })).optional(),
         diagram: z.object({
           columns: z.array(z.array(z.object({
             id: z.string(),

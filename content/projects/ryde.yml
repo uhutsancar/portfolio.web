@@ -1,0 +1,309 @@
+slug: ryde
+order: 5
+featured: true
+name: Ryde
+year: '2026'
+repo: https://github.com/uhutsancar/uber-clone.mobile
+icon: i-lucide-car-front
+visual: /images/projects/ryde-phones.jpg
+visualAlt:
+  tr: Üç iPhone'da Ryde'ın yolcu uygulaması; aylık grafikle yolculuk geçmişi, harita üzerinde yolculuk onayı ve Stripe'ta saklanan kartın göründüğü ödeme yöntemleri.
+  en: Ryde's rider app on three iPhones; ride history with a monthly chart, the ride confirmation over the map and payment methods showing a card stored at Stripe.
+category:
+  tr: Yolculuk çağırma platformu
+  en: Ride-hailing platform
+summary:
+  tr: Event-driven mikroservislerle çalışan iki React Native uygulaması; canlı GPS, coğrafi indeksle sürücü eşleştirme ve sunucunun yönettiği Stripe ödemesi.
+  en: Two React Native apps on an event-driven microservice backend, with live GPS, geo-indexed dispatch and Stripe payments the server controls.
+intro:
+  tr: >-
+    Ryde; yolcu ve sürücü için iki ayrı Expo uygulamasından ve arkalarında
+    çalışan dokuz servisten oluşan bir yolculuk çağırma platformu. Sürücünün
+    telefonu gerçek GPS konumunu gönderiyor; backend bu konumları
+    indeksliyor, isteğe en uygun sürücüyü seçiyor, ücreti yolcunun kartında
+    provizyon olarak tutuyor ve yolculuk bitince çekiyor. Her fiyata ve her
+    ödemeye sunucu karar veriyor; her adım tekrar denemeye, çökmeye ve
+    yinelenen mesaja dayanacak şekilde tasarlandı.
+  en: >-
+    Ryde is a ride-hailing platform made of two Expo apps, one for riders and
+    one for drivers, and nine services behind them. The driver's phone sends
+    its real GPS position; the backend indexes it, picks the best driver for
+    a request, holds the fare on the rider's card and captures it when the
+    trip ends. The server decides every price and every charge, and every
+    step is designed to survive retries, crashes and duplicate messages.
+stack:
+  - reactnative
+  - expo
+  - typescript
+  - node
+  - fastify
+  - kafka
+  - redis
+  - postgresql
+  - postgis
+  - socketio
+  - stripe
+  - clerk
+  - googlemaps
+  - tanstack
+  - zustand
+  - nativewind
+  - zod
+  - opentelemetry
+  - prometheus
+  - grafana
+  - docker
+  - k6
+sections:
+  - title:
+      tr: Ekranın arkasındaki sistem
+      en: The system behind the screen
+    body:
+      tr: >-
+        İlk sürümde sürücüler, yolculuklar ve ödeme niyeti Expo Router'ın API
+        route'larıyla uygulamanın içinde, Neon üzerinde duruyordu. Şimdi her
+        alan kendi servisi: kimlik, sürücü filosu, rota ve fiyat, yolculuk,
+        ödeme, eşleştirme, canlı bağlantı ve analitik. Her servis ayrı bir
+        Docker imajı; kendi veritabanı şeması, yalnızca o şemaya erişen kendi
+        veritabanı kullanıcısı ve kendi sırları var. Uygulamalar backend'e
+        yalnızca API gateway üzerinden ulaşıyor; ikisinde de veritabanı
+        adresi, Stripe anahtarı ya da Kafka ve Redis bağlantısı yok.
+      en: >-
+        In the first version, drivers, rides and the payment intent lived
+        inside the app as Expo Router API routes on Neon. Now each area is its
+        own service: identity, the driver fleet, routing and pricing, rides,
+        payments, dispatch, realtime and analytics. Each one is its own Docker
+        image with its own database schema, its own login that can reach only
+        that schema, and its own secrets. The apps reach the backend only
+        through the API gateway; neither holds a database URL, a Stripe secret,
+        or a Kafka or Redis connection.
+  - title:
+      tr: Gerçek sürücü, gerçek GPS
+      en: Real drivers, real GPS
+    body:
+      tr: >-
+        Sürücü uygulaması konumları sıra numarasıyla, en fazla 50'lik paketler
+        hâlinde gönderiyor; bağlantı yokken 300 noktalık bir tamponda
+        bekletiyor, yeniden gönderirken aynı event kimliğini kullanıyor. Sunucu
+        her konumu doğruluyor, yumuşatıyor, ani sıçramaları ve sahte konumları
+        işaretliyor, sonra Redis GEO'daki canlı indekse yazıyor. Her coğrafi
+        araç tek bir iş yapıyor: Google S2 hizmet bölgeleri, Uber H3 talep ve
+        arz hücreleri, Redis GEO hızlı yakın arama, PostGIS kalıcı mekânsal
+        veri için. Yolcu, yakındaki sürücüleri yalnızca yaklaşık 50 metreye
+        yuvarlanmış, kimliksiz konumlarla görüyor.
+      en: >-
+        The driver app sends fixes with sequence numbers in batches of up to
+        50, holds them in a 300-point buffer while offline and reuses the same
+        event IDs when it resends. The server validates and smooths each fix,
+        flags jumps and mock locations, then writes it to the live index in
+        Redis GEO. Each geo tool does one job: Google S2 for service zones,
+        Uber H3 for demand and supply cells, Redis GEO for fast nearby search
+        and PostGIS for durable spatial data. Riders see nearby drivers only as
+        anonymous positions rounded to about 50 metres.
+  - title:
+      tr: Sürücü seçimi ve yolculuğun durumu
+      en: Dispatch and the state of a ride
+    body:
+      tr: >-
+        Bir istek geldiğinde yakın arama 0,5 km'den başlayıp 8 km'ye kadar adım
+        adım genişliyor. En fazla 10 aday puanlanıyor: varış süresi %65, mesafe
+        %15, boşta geçen süre %10, güvenilirlik %10. Teklif sürücüye bir
+        fencing token ile gidiyor; süresi dolan ya da yerine başkası gönderilen
+        teklif kabul edilemiyor ve geri sayım telefonun değil sunucunun
+        saatiyle işliyor. Her durum geçişi aktöre, beklenen sürüme ve kaynak
+        duruma göre kontrol ediliyor. Bir yolcunun tek aktif yolculuğu, bir
+        sürücünün tek işi olması yalnızca kodda değil, veritabanındaki kısmi
+        unique index'lerle de garanti altında.
+      en: >-
+        When a request arrives, nearby search widens in steps from 0.5 km up to
+        8 km. At most 10 candidates are scored: 65% arrival time, 15% distance,
+        10% idle time and 10% reliability. The offer reaches the driver with a
+        fencing token, so an offer that expired or was replaced cannot be
+        accepted, and its countdown runs on the server's clock, not the
+        phone's. Every transition is checked against the actor, the expected
+        version and the source state. One active ride per rider and one trip
+        per driver are enforced by partial unique indexes in the database, not
+        only in code.
+  - title:
+      tr: Parayı sunucu yönetiyor
+      en: The server owns the money
+    body:
+      tr: >-
+        Fiyat sunucuda, 120 saniye geçerli ve değişmez bir teklif olarak
+        hesaplanıyor; tutarlar tam sayı kuruş cinsinden saklanıyor.
+        Rezervasyonda ücret Stripe'ın manuel capture'ıyla kartta provizyon
+        olarak tutuluyor; yolculuk tamamlanınca çekiliyor, iptal edilirse ya da
+        sürücü bulunamazsa serbest bırakılıyor. Her Stripe çağrısı bir
+        idempotency anahtarı taşıyor; imzası doğrulanan webhook'lar bir
+        inbox'ta tekilleştirilip sırayla uygulanıyor ve her para hareketi
+        yalnızca eklenebilen bir deftere yazılıyor. Sonucu henüz netleşmemiş
+        bir ödeme tahmin edilmiyor; bir uzlaştırıcı onu Stripe'a sorarak
+        çözüyor.
+      en: >-
+        The price is computed on the server as an immutable quote valid for
+        120 seconds, with amounts stored as integer minor units. At booking the
+        fare is held on the card with Stripe's manual capture; it is captured
+        when the trip completes and released if the ride is cancelled or no
+        driver is found. Every Stripe call carries an idempotency key,
+        signature-checked webhooks are deduplicated in an inbox and applied in
+        order, and every movement of money goes into an append-only ledger. A
+        payment whose outcome is still unknown is never guessed; a reconciler
+        resolves it by asking Stripe.
+  - title:
+      tr: Hata anında da doğru
+      en: Correct under failure
+    body:
+      tr: >-
+        Servis, durum değişikliğini ve onu duyuran event'i aynı PostgreSQL
+        transaction'ında yazıyor; bir relay bu satırları FOR UPDATE SKIP LOCKED
+        ile alıp Kafka'ya yayımlıyor. Her tüketici event'i işlendi olarak
+        işaretlemeyi ve etkisini aynı transaction'da yapıyor, Kafka offset'ini
+        ancak ondan sonra kaydediyor; bozuk event'ler kendi DLQ topic'ine
+        gidiyor. Yoğun GPS akışı outbox'ı atlayıp doğrudan Kafka'ya gidiyor.
+        Surge da bu akışlardan hesaplanıyor: 30 saniyelik event-time
+        pencereleri H3 hücresi başına talep ve arzı sayıyor; analitik
+        ulaşılamazsa fiyat tahmin yürütmeden taban ücrete dönüyor.
+      en: >-
+        A service writes its state change and the event announcing it in one
+        PostgreSQL transaction; a relay leases those rows with FOR UPDATE SKIP
+        LOCKED and publishes them to Kafka. Each consumer marks an event
+        processed and applies its effect in one transaction and commits the
+        Kafka offset only after that; malformed events go to their own DLQ
+        topic. The heavy GPS stream skips the outbox and goes straight to
+        Kafka. Surge is computed from the same streams: 30-second event-time
+        windows count demand and supply per H3 cell, and when analytics is
+        unreachable, pricing falls back to the base fare instead of guessing.
+highlights:
+  tr:
+    - '100.000 sürücüyle yakın arama: p50 5,8 ms, p95 26,3 ms; tam taramalı kontrole göre 0 uyuşmazlık.'
+    - '~150 istek/sn ile 10 dakikalık dayanıklılık testi: %0 hata, her servis 256 MiB altında.'
+    - Kafka 60 saniye kapalıyken fiyat teklifi ve yakın arama çalışmaya devam etti; tam toparlanma 14 saniye sürdü.
+    - 128 birim ve entegrasyon testi geçici PostGIS, Redis ve Kafka container'larında koşuyor; ödeme akışları Stripe test modunda deneniyor.
+    - OpenTelemetry izleri Kafka üzerinden taşınıyor; Prometheus, Tempo, Loki ve Grafana'da üç panel ve promtool ile test edilen dokuz alarm kuralı var.
+    - Clerk oturumu gateway'de doğrulanıyor; servisler yalnızca 30 saniyelik EdDSA token'larını kabul ediyor, socket'ler tek kullanımlık biletle açılıyor.
+    - Bir anahtar eksikse ya da bir bağımlılığa ulaşılamazsa servis açık bir 503 dönüyor; uygulama uydurma bir rota ya da ücret göstermiyor.
+    - Açık, koyu ve sistem teması; Türkçe ve İngilizce. Yolcu uygulamasının Hermes paketi 6,6 MiB ve 7 MiB'lık bir bütçeyle kontrol ediliyor.
+  en:
+    - 'Nearby search over 100,000 drivers: p50 5.8 ms, p95 26.3 ms, 0 mismatches against a full-scan check.'
+    - 'A 10-minute soak at ~150 req/s: 0% errors, every service under 256 MiB.'
+    - With Kafka down for 60 seconds, quotes and nearby search kept working; full recovery took 14 seconds.
+    - 128 unit and integration tests run against disposable PostGIS, Redis and Kafka containers; payment flows are tested in Stripe test mode.
+    - OpenTelemetry traces travel through Kafka; Prometheus, Tempo, Loki and Grafana with three dashboards and nine alert rules tested with promtool.
+    - Clerk sessions are verified at the gateway; services accept only 30-second EdDSA tokens, and sockets open with a single-use ticket.
+    - A missing key or an unreachable dependency returns an explicit 503; the app never shows a made-up route or fare.
+    - Light, dark and system themes; Turkish and English. The rider app's Hermes bundle is 6.6 MiB, held under a 7 MiB budget.
+diagram:
+  columns:
+    -
+      - id: rider
+        label: Ryde (Expo)
+        note:
+          tr: yolcu uygulaması
+          en: rider app
+      - id: driver-app
+        label: Ryde Driver (Expo)
+        note:
+          tr: sürücü uygulaması
+          en: driver app
+    -
+      - id: gateway
+        label: API gateway
+        note:
+          tr: Clerk, hız sınırı, EdDSA
+          en: Clerk, rate limits, EdDSA
+      - id: realtime
+        label: Realtime · Socket.IO
+        note:
+          tr: Kafka'dan beslenen odalar
+          en: rooms fed from Kafka
+    -
+      - id: identity
+        label: Identity · Driver
+      - id: pricing
+        label: Routing & pricing
+        note:
+          tr: 120 sn'lik teklif, surge
+          en: 120 s quotes, surge
+      - id: ride
+        label: Ride
+        note:
+          tr: durum makinesi, teklifler
+          en: state machine, offers
+      - id: payment
+        label: Payment
+        note:
+          tr: Stripe saga, defter
+          en: Stripe saga, ledger
+      - id: marketplace
+        label: Marketplace
+        note:
+          tr: GPS, eşleştirme
+          en: GPS, dispatch
+    -
+      - id: postgres
+        label: PostgreSQL + PostGIS
+        note:
+          tr: servis başına şema
+          en: schema per service
+      - id: redis
+        label: Redis 8
+        note:
+          tr: GEO, Lua, Streams
+          en: GEO, Lua, Streams
+      - id: stripe
+        label: Stripe
+        note:
+          tr: manuel capture
+          en: manual capture
+    -
+      - id: kafka
+        label: Apache Kafka
+        note:
+          tr: 7 topic, her biri DLQ'lu
+          en: 7 topics, each with a DLQ
+  edges:
+    - from: rider
+      to: gateway
+    - from: driver-app
+      to: gateway
+    - from: rider
+      to: realtime
+    - from: driver-app
+      to: realtime
+    - from: gateway
+      to: identity
+    - from: gateway
+      to: pricing
+    - from: gateway
+      to: ride
+    - from: gateway
+      to: payment
+    - from: gateway
+      to: marketplace
+    - from: ride
+      to: postgres
+    - from: payment
+      to: postgres
+    - from: payment
+      to: stripe
+    - from: marketplace
+      to: redis
+    - from: postgres
+      to: kafka
+      label: outbox
+    - from: marketplace
+      to: kafka
+      label: GPS
+phones:
+  - screen: ryde-welcome
+    caption:
+      tr: Kendi fotoğraflarıyla açılış; dil ilk ekranda seçiliyor.
+      en: Onboarding over its own photographs; the language is picked on the first screen.
+  - screen: ryde-trip
+    caption:
+      tr: Canlı yolculuk; sürücünün konumu Socket.IO ile, ödeme provizyonda.
+      en: The live trip; the driver's position over Socket.IO, the fare held.
+  - screen: ryde-account
+    caption:
+      tr: Açık temada hesap; Türkçe, İngilizce ve üç görünüm.
+      en: The account in the light theme; Turkish, English and three appearances.
