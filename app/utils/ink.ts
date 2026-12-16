@@ -29,10 +29,14 @@ float noise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
   vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  float a = hash(i);
-  float b = hash(i + vec2(1.0, 0.0));
-  float c = hash(i + vec2(0.0, 1.0));
-  float d = hash(i + vec2(1.0, 1.0));
+  // Neighbouring cells hash the same corners, and both must get the same
+  // number or a hard seam shows between them. Some drivers (Intel through
+  // Direct3D) leave floor() a hair off a whole number; rounding each corner
+  // again gives both cells exactly the same input.
+  float a = hash(floor(i + 0.5));
+  float b = hash(floor(i + vec2(1.5, 0.5)));
+  float c = hash(floor(i + vec2(0.5, 1.5)));
+  float d = hash(floor(i + vec2(1.5, 1.5)));
   return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 

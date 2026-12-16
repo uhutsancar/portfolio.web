@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-label="A visitor reaches the Nuxt server through Vercel’s edge cache. The server reads content from SQLite and sends contact mail through Resend. Content edits become commits on GitHub, which Vercel builds and deploys">
+<title>A visitor reaches the Nuxt server through Vercel’s edge cache. The server reads content from SQLite and sends contact mail through Resend. Content edits become commits on GitHub, which Vercel builds and deploys</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#1F2328"/></marker><marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D6006C"/></marker></defs>
+<rect width="1080" height="440" fill="#fff"/>
+<text x="40" y="34" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">Reading the site</text>
+<rect x="40" y="100" width="190" height="62" rx="3" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><text x="135" y="128" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Browser</text><text x="135" y="148" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">visitor</text>
+<path d="M230 131H320" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="275" y="121" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">HTML, JSON</text>
+<rect x="320" y="100" width="190" height="62" rx="3" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><text x="415" y="128" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Vercel edge cache</text><text x="415" y="148" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">kept for 1 hour</text>
+<path d="M510 131H610" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="560" y="121" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">on a miss</text>
+<rect x="610" y="70" width="190" height="122" rx="3" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><text x="705" y="128" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Nuxt server</text><text x="705" y="148" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">Vue 3 SSR and Nitro</text>
+<path d="M800 95H880" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ink)"/>
+<path d="M880 60V122C880 136 1040 136 1040 122V60" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><ellipse cx="960" cy="60" rx="80" ry="10" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><text x="960" y="99" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">SQLite</text><text x="960" y="118" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">all site content</text>
+<path d="M800 175H880" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="880" y="160" width="160" height="62" rx="3" fill="#fff" stroke="#1F2328" stroke-width="1.5"/><text x="960" y="188" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Resend</text><text x="960" y="208" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">contact e-mail</text>
+<path d="M135 162V236H660V192" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="397" y="256" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">/api/contact and /api/geo are never cached</text>
+<text x="40" y="318" font-size="13" font-weight="600" fill="#D6006C" text-anchor="start">Publishing</text>
+<rect x="40" y="340" width="190" height="62" rx="3" fill="#fff" stroke="#D6006C" stroke-width="1.5"/><text x="135" y="368" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Nuxt Studio</text><text x="135" y="388" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">or a git push</text>
+<path d="M230 371H320" fill="none" stroke="#D6006C" stroke-width="1.5" marker-end="url(#accent)"/>
+<text x="275" y="361" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">commit</text>
+<rect x="320" y="340" width="190" height="62" rx="3" fill="#fff" stroke="#D6006C" stroke-width="1.5"/><text x="415" y="368" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">GitHub</text><text x="415" y="388" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">YAML and Markdown</text>
+<path d="M510 371H610" fill="none" stroke="#D6006C" stroke-width="1.5" marker-end="url(#accent)"/>
+<text x="560" y="361" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">build</text>
+<rect x="610" y="340" width="190" height="62" rx="3" fill="#fff" stroke="#D6006C" stroke-width="1.5"/><text x="705" y="368" font-size="15" font-weight="600" fill="#1F2328" text-anchor="middle">Vercel</text><text x="705" y="388" font-size="13" font-weight="400" fill="#59636E" text-anchor="middle">content into SQLite</text>
+<path d="M750 340V192" fill="none" stroke="#D6006C" stroke-width="1.5" marker-end="url(#accent)"/>
+<text x="762" y="300" font-size="13" font-weight="400" fill="#59636E" text-anchor="start">deploy</text>
+</svg>

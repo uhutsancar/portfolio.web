@@ -156,6 +156,15 @@ export default defineNuxtConfig({
 
   studio: {
     route: '/admin',
+
+    // Where Studio publishes. Vercel's own values win there; a build on any
+    // other machine has nothing else to read them from.
+    repository: {
+      provider: 'github',
+      owner: 'uhutsancar',
+      repo: 'portfolio.web',
+      branch: 'main',
+    },
   },
 
   content: {
